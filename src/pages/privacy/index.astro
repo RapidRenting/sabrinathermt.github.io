@@ -1,26 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingCta from '../../components/BookingCta.astro';
 import { site } from '../../data/site';
+const locale = 'en';
 ---
 
 <BaseLayout
   locale="en"
   title="Privacy"
-  description="How Sabrina The RMT handles website privacy, email, text messages, Jane booking links and optional Google Maps."
+  description="How SabrinatheRMT handles website privacy, email, text messages, Jane booking links and optional Google Maps."
   path="/privacy/"
 >
-  <header class="page-header">
-    <div class="shell content-narrow">
-      <p class="eyebrow">Privacy notice</p>
-      <h1>A simple, privacy-conscious website</h1>
-      <p class="page-lede">
-        This website is designed to collect as little information as possible.
-      </p>
-    </div>
+  <header class="intro">
+    <h1>A simple, <span>privacy&#8209;conscious website</span></h1><svg
+      class="title-wave draw"
+      viewBox="0 0 320 54"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+      ></path></svg
+    ><p class="lede">This website is designed to collect as little information as possible.</p><svg
+      class="vignette"
+      viewBox="0 0 400 300"
+      aria-hidden="true"
+      fill="none"><use href="/assets/river/river.svg#point"></use></svg>
   </header>
-
-  <section class="section section-white">
-    <div class="shell content-narrow prose">
+  <div class="policy prose">
+    <section>
       <h2>Information collected on this website</h2>
       <p>
         This website does not include a contact form, online intake form, newsletter or advertising
@@ -29,36 +36,40 @@ import { site } from '../../data/site';
         protect the site, such as an IP address, request time, page requested and browser
         information.
       </p>
-
+    </section>
+    <section>
       <h2>Website statistics</h2>
       <p>
-        We use Cloudflare Web Analytics to understand visits, page views, referral sources and page
+        I use Cloudflare Web Analytics to understand visits, page views, referral sources and page
         performance. It does not use analytics cookies or track individual visitors across websites.
-        Your browser sends page and technical performance information to Cloudflare. We also use
+        Your browser sends page and technical performance information to Cloudflare. I also use
         Google Search Console to understand how this website appears in Google Search. These tools
-        do not give us appointment details or health-history information from Jane. Learn more about <a
+        do not give me appointment details or health-history information from Jane. Learn more about <a
           href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a
         >.
       </p>
-
+    </section>
+    <section>
       <h2>Booking through Jane</h2>
       <p>
-        Booking buttons take you to Sabrina’s Jane booking site. Jane is a separate service with its
-        own privacy practices. Appointment and health-history information should be entered only
-        through Jane, not through this website or ordinary email.
+        Booking buttons take you to my Jane booking site. Jane is a separate service with its own
+        privacy practices. Appointment and health-history information should be entered only through
+        Jane, not through this website or ordinary email.
       </p>
-
+    </section>
+    <section>
       <h2>Email and telephone</h2>
       <p>
-        Email is the preferred way to reach Sabrina, including for general booking questions,
+        Email is the preferred way to reach me, including for general booking questions,
         rescheduling, appointment requests and other non-urgent matters: <a
-          href={`mailto:${site.email}`}>{site.email}</a
+          href={'mailto:' + site.email}>{site.email}</a
         >. Please allow 1 to 2 business days for a reply. If you are running late for an
-        appointment, you may call or text <a href={site.phoneHref}>{site.phone}</a>. Ordinary email,
+        appointment, you may text or call <a href={site.phoneHref}>{site.phone}</a>. Ordinary email,
         text messages and voicemail are not intended for personal health information, so please do
         not include health details in a message.
       </p>
-
+    </section>
+    <section>
       <h2>Text messaging consent and privacy</h2>
       <p>
         SabrinatheRMT does not send promotional or marketing text messages. Text messaging is used
@@ -71,18 +82,16 @@ import { site } from '../../data/site';
         receive text messages is not required to receive massage therapy services. Message frequency
         varies based on communication needs, and message and data rates may apply.
       </p>
-
       <h3>Data sharing</h3>
       <ul>
         <li>
-          Customer data is not shared with third parties for promotional or marketing purposes.
+          Customer data is not shared with third parties for promotional or marketing&nbsp;purposes.
         </li>
         <li>
           Mobile opt-in and consent are never shared with anyone for any purpose. Any information
-          sharing mentioned elsewhere in this policy excludes mobile opt-in data.
+          sharing mentioned elsewhere in this policy excludes mobile opt&#8209;in&nbsp;data.
         </li>
       </ul>
-
       <h3>Messaging terms and conditions</h3>
       <ol>
         <li>
@@ -97,8 +106,7 @@ import { site } from '../../data/site';
         </li>
         <li>
           If you are experiencing issues with the messaging program, reply HELP for assistance or
-          email{' '}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
+          email <a href={'mailto:' + site.email}>{site.email}</a>.
         </li>
         <li>Carriers are not liable for delayed or undelivered messages.</li>
         <li>
@@ -107,26 +115,46 @@ import { site } from '../../data/site';
           your wireless provider with questions about your text or data plan.
         </li>
         <li>
-          For privacy questions, please review this policy or email{' '}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
+          For privacy questions, please review this policy or email <a href={'mailto:' + site.email}
+            >{site.email}</a
+          >.
         </li>
       </ol>
-
+    </section>
+    <section>
       <h2>Google Maps</h2>
       <p>
-        The location maps are not loaded automatically. If you choose “Show map,” your browser
-        connects to Google and Google may receive technical information about your visit. You can
-        use the written addresses without loading a map.
+        Your browser connects to Google when you show the map and again if you refresh the page with
+        the map open. Google may receive technical information about your visit. You can use the
+        written address without loading a map.
       </p>
-
+    </section>
+    <section>
       <h2>Questions and accessible information</h2>
       <p>
         For a privacy question or to request this information in an accessible format, call <a
           href={site.phoneHref}>{site.phone}</a
-        > or email <a href={`mailto:${site.email}`}>{site.email}</a> without including personal health
+        > or email <a href={'mailto:' + site.email}>{site.email}</a> without including personal health
         information in email or voicemail.
       </p>
-      <p><em>Last updated: September 27, 2026.</em></p>
+    </section>
+    <p><em>Last updated: December 12, 2026.</em></p>
+  </div>
+  <div class="close-page">
+    <svg
+      class="signature draw"
+      viewBox="4 0 84 106"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+      ></path></svg
+    ><div class="actions">
+      <BookingCta locale={locale} />
+      <a class="button secondary" href="/contact/">Contact me</a>
     </div>
-  </section>
+  </div>
 </BaseLayout>

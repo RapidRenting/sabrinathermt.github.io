@@ -1,0 +1,35 @@
+---
+import BookingCta from './BookingCta.astro';
+import { locations, type Locale } from '../data/site';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const location = locations[0];
+const en = locale === 'en';
+---
+
+<div class="actions">
+  <BookingCta locale={locale} href={location.bookingUrl} />
+  <a class="button secondary" rel="external" href={location.directionsUrl}
+    ><svg
+      class="icon"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="1.6"
+      ><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle
+        cx="12"
+        cy="10"
+        r="2.8"></circle></svg
+    >{en ? 'Get directions' : 'Itinéraire'}<span class="sr"
+      >{en ? ' (opens Google Maps)' : ' (ouvre Google Maps)'}</span
+    ></a
+  >
+  <slot />
+</div>

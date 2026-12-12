@@ -1,67 +1,66 @@
 ---
+import BookingCta from './BookingCta.astro';
+import Brand from './Brand.astro';
 import { contact, nav, site, type Locale } from '../data/site';
-
 interface Props {
   locale: Locale;
   currentPath: string;
   alternatePath: string;
 }
-
 const { locale, currentPath, alternatePath } = Astro.props;
-const menuLabel = locale === 'en' ? 'Main navigation' : 'Navigation principale';
-const languageLabel = locale === 'en' ? 'Français' : 'English';
-const languageCode = locale === 'en' ? 'fr' : 'en';
+const en = locale === 'en';
+const other = en ? 'fr' : 'en';
+const language = en ? 'Français' : 'English';
 ---
 
-<a class="skip-link" href="#main">{locale === 'en' ? 'Skip to content' : 'Aller au contenu'}</a>
-<header class="site-header">
+<a class="skip" href="#main">{en ? 'Skip to content' : 'Aller au contenu'}</a>
+<header class="mast">
   <div class="header-contact">
-    <div class="shell header-contact-inner">
-      <a class="header-phone" href={site.phoneHref}>
-        <span class="header-contact-label">{contact[locale].phoneLabel}</span>
-        <span class="header-phone-number">{site.phone}</span>
-      </a>
-      <a class="header-email" href={`mailto:${site.email}`}>{site.email}</a>
+    <div class="header-contact-inner">
+      <a class="header-phone" href={site.phoneHref}
+        ><span>{contact[locale].phoneLabel}</span> <span>{site.phone}</span></a
+      >
+      <a class="header-email" href={'mailto:' + site.email}>{site.email}</a>
+      <a class="header-strip-book" href={site.booking.main} rel="external"
+        >{en ? 'Book' : 'Réserver'}<span class="sr">{en ? ' (opens Jane)' : ' (ouvre Jane)'}</span
+        ></a
+      >
     </div>
   </div>
-  <div class="shell header-inner">
-    <a class="brand" href={locale === 'en' ? '/' : '/fr/'}>
-      <img
-        class="brand-mark"
-        src="/assets/sabrinathermt-mark-mulberry-112.webp"
-        srcset="/assets/sabrinathermt-mark-mulberry-112.webp 2x, /assets/sabrinathermt-mark-mulberry-168.webp 3x"
-        width="112"
-        height="112"
-        alt=""
-      />
-      <span class="brand-lockup">
-        <img
-          class="brand-wordmark"
-          src="/assets/sabrinathermt-wordmark-490.webp"
-          srcset="/assets/sabrinathermt-wordmark-490.webp 490w, /assets/sabrinathermt-wordmark-735.webp 735w"
-          sizes="(max-width: 330px) 112px, (max-width: 370px) 135px, (max-width: 540px) clamp(165px, 43vw, 230px), 245px"
-          width="490"
-          height="83"
-          alt="Sabrina The RMT"
-        />
-        <span class="brand-slogan" lang="en">Care that meets you where you are.</span>
-      </span>
-    </a>
-    <nav aria-label={menuLabel}>
-      <ul class="nav-list">
-        {
-          nav[locale].map((item) => (
-            <li>
-              <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+  <div class="mast-row">
+    <div class="identity"><Brand locale={locale} /></div>
+    <div class="mast-actions">
+      <BookingCta locale={locale} concise />
+      <a class="language-switch" href={alternatePath} lang={other} hreflang={other}>{language}</a>
+    </div>
+    <button
+      type="button"
+      class="menu"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="navigation"
+      ><svg
+        class="icon"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.6"><path d="M2 7h20M2 16h20"></path></svg
+      ><span>Menu</span></button
+    >
+    <nav aria-label={en ? 'Main navigation' : 'Navigation principale'} id="navigation">
+      {
+        nav[locale].map(({ href, label }) => (
+          <a href={href} aria-current={href === currentPath ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+      <a class="nav-lang" href={alternatePath} lang={other} hreflang={other}>{language}</a>
     </nav>
-    <a class="language-switch" href={alternatePath} lang={languageCode} hreflang={languageCode}>
-      {languageLabel}
-    </a>
   </div>
 </header>

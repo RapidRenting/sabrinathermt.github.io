@@ -1,0 +1,52 @@
+---
+import { locations, site, type Locale } from '../data/site';
+interface Props {
+  locale: Locale;
+  showBooking?: boolean;
+}
+const { locale, showBooking = false } = Astro.props;
+const en = locale === 'en';
+---
+
+<section class="schedule">
+  <h3 id="hours">
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="1.5"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 6v6l4 3"></path></svg
+    >{en ? 'Bookable hours' : 'Heures de rendez-vous'}
+  </h3>
+  <dl class="hours">
+    {
+      locations[0].hours[locale].map(([day, time]) => (
+        <div>
+          <>
+            <dt>{day}</dt>
+            <dd>{time}</dd>
+          </>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    showBooking && (
+      <a class="text-link" rel="external" href={site.booking.main}>
+        {en ? (
+          'See my open times on Jane'
+        ) : (
+          <>
+            Voir <span class="keep">mes disponibilités</span> <span class="keep">sur Jane</span>
+          </>
+        )}
+        <span aria-hidden="true">&nbsp;↗</span>
+        <span class="sr">{en ? ' (opens Jane)' : ' (ouvre Jane)'}</span>
+      </a>
+    )
+  }
+</section>

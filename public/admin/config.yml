@@ -27,7 +27,7 @@ collections:
           - name: faqs
             label: FAQ entries
             widget: list
-            summary: '{{fields.id}} — {{fields.en.question}}'
+            summary: '{{fields.id}}: {{fields.en.question}}'
             minimize_collapsed: true
             fields:
               - name: id

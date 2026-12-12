@@ -1,19 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookingCta from './BookingCta.astro';
-import LocationCard from './LocationCard.astro';
+import Directions from './Directions.astro';
+import Schedule from './Schedule.astro';
 import { locationStructuredData } from '../data/structuredData';
-import { locations, type Locale } from '../data/site';
-
+import { contact, site, type locations, type Locale } from '../data/site';
 interface Props {
   locale: Locale;
   location: (typeof locations)[number];
 }
-
 const { locale, location } = Astro.props;
+const en = locale === 'en';
+const words = contact[locale];
 const copy = location.seo[locale];
-const otherLocation = locations.find((candidate) => candidate.id !== location.id)!;
-const directionsLabel = locale === 'en' ? 'Get directions' : 'Itinéraire';
+const route = location.routeMap!;
 ---
 
 <BaseLayout
@@ -21,66 +20,310 @@ const directionsLabel = locale === 'en' ? 'Get directions' : 'Itinéraire';
   title={copy.title}
   description={copy.description}
   path={location.path[locale]}
-  image={location.image.src}
-  imageAlt={location.image.alt[locale]}
+  image={location.image?.src}
+  imageAlt={location.image?.alt[locale]}
   structuredData={locationStructuredData(location, locale)}
 >
-  <section class="page-header location-page-header">
-    <div class="shell">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h1>{copy.heading}</h1>
-      <p class="page-lede">{copy.intro}</p>
-      <div class="location-page-actions">
-        <BookingCta
-          locale={locale}
-          href={location.bookingUrl}
-          label={locale === 'en' ? `Book ${location.name.en}` : `Réserver à ${location.name.fr}`}
+  <div class="arrival">
+    <a
+      class="photo house"
+      href="/assets/locations/gladstone-entrance-hq.webp"
+      aria-label={(en ? 'View larger photo. ' : 'Agrandir la photo. ') +
+        location.image!.alt[locale]}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/locations/gladstone-entrance-360.avif 360w, /assets/locations/gladstone-entrance-480.avif 480w, /assets/locations/gladstone-entrance-640.avif 640w, /assets/locations/gladstone-entrance-960.avif 960w"
+          sizes="(min-width: 64em) clamp(12rem, 18vw, 15.5rem), min(13rem, 60vw)"
         />
-        <a class="button button-secondary" href={location.directionsUrl} rel="external">
-          {directionsLabel}<span aria-hidden="true"> ↗</span>
-        </a>
+        <img
+          data-hq="gladstone-entrance-hq 1500x2000"
+          src="/assets/locations/gladstone-entrance-360.webp"
+          srcset="/assets/locations/gladstone-entrance-360.webp 360w, /assets/locations/gladstone-entrance-480.webp 480w, /assets/locations/gladstone-entrance-640.webp 640w, /assets/locations/gladstone-entrance-960.webp 960w"
+          sizes="(min-width: 64em) clamp(12rem, 18vw, 15.5rem), min(13rem, 60vw)"
+          width="360"
+          height="480"
+          alt={location.image!.alt[locale]}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </a>
+    <header class="intro directions">
+      <h1>
+        {
+          en ? (
+            <>
+              Massage therapy&nbsp;on <span>Gladstone Avenue</span>
+            </>
+          ) : (
+            <>
+              Massothérapie sur <span>l’avenue Gladstone</span>
+            </>
+          )
+        }
+      </h1><svg class="title-wave draw" viewBox="0 0 320 54" aria-hidden="true"
+        ><path
+          pathLength="1"
+          d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+        ></path></svg
+      >{
+        en ? (
+          <p class="lede">
+            I see clients at <span class="keep">481&nbsp;Gladstone Avenue,</span> Unit&nbsp;1, in
+            Centretown. The entrance is at the back of <span class="keep">the building.</span>
+          </p>
+        ) : (
+          <p class="lede">
+            Je reçois ma clientèle au <span class="keep">481,&nbsp;avenue Gladstone,</span>{' '}
+            unité&nbsp;1, au centre-ville. L’entrée se trouve à l’arrière{' '}
+            <span class="keep">du bâtiment.</span>
+          </p>
+        )
+      }
+    </header>
+  </div>
+  <div class="way">
+    {
+      en ? (
+        <div class="steps">
+          <ol role="list">
+            <li>Look for the purple SabrinatheRMT sign out front.</li>
+            <li>Follow the driveway along the side of the building.</li>
+            <li>Go up the blue steps to the door with my sign in the window.</li>
+          </ol>
+          <p>
+            If you arrive early, you’re welcome to take a seat in the waiting area. If you have
+            questions about access, please email me before&nbsp;booking.
+          </p>
+        </div>
+      ) : (
+        <div class="steps">
+          <ol role="list">
+            <li>Repérez l’affiche mauve SabrinatheRMT à l’avant.</li>
+            <li>Suivez l’entrée de cour le long du bâtiment.</li>
+            <li>Montez les marches bleues jusqu’à la porte avec mon affiche dans la fenêtre.</li>
+          </ol>
+          <p>
+            Si vous arrivez en avance, vous pouvez vous asseoir dans l’aire d’attente. Si vous avez
+            des questions sur l’accès, écrivez-moi par courriel avant de prendre rendez&#8209;vous.
+          </p>
+        </div>
+      )
+    }
+    <a
+      class="plan"
+      href={route.src[locale]}
+      data-viewer-map={route.width + 'x' + route.height}
+      data-alt={route.alt[locale]}
+    >
+      <img
+        src={route.src[locale]}
+        width="340"
+        height="412"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="plan-label"
+        ><svg
+          class="plan-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          aria-hidden="true"
+          ><path d="M2 6L9 3L15 6L22 3V18L15 21L9 18L2 21ZM9 3V18M15 6V21"></path></svg
+        >{
+          en ? (
+            <>
+              Enlarge the map<span class="sr"> of the way to my door</span>
+            </>
+          ) : (
+            <>
+              Agrandir le plan<span class="sr"> du chemin jusqu’à ma porte</span>
+            </>
+          )
+        }</span
+      >
+    </a>
+    <a
+      class="photo door"
+      href="/assets/locations/gladstone-back-door-hq.webp"
+      aria-label={(en ? 'View larger photo. ' : 'Agrandir la photo. ') +
+        location.doorImage!.alt[locale]}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/locations/gladstone-back-door-360.avif 360w, /assets/locations/gladstone-back-door-480.avif 480w, /assets/locations/gladstone-back-door-720.avif 720w"
+          sizes="auto, (min-width: 64em) clamp(12rem, 18vw, 15.5rem), min(13rem, 50vw - 1.75rem)"
+        />
+        <img
+          data-full="gladstone-back-door-960 960x1280"
+          data-hq="gladstone-back-door-hq 1500x2000"
+          src="/assets/locations/gladstone-back-door-360.webp"
+          srcset="/assets/locations/gladstone-back-door-360.webp 360w, /assets/locations/gladstone-back-door-480.webp 480w, /assets/locations/gladstone-back-door-720.webp 720w"
+          sizes="auto, (min-width: 64em) clamp(12rem, 18vw, 15.5rem), min(13rem, 50vw - 1.75rem)"
+          width="360"
+          height="480"
+          alt={location.doorImage!.alt[locale]}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </a>
+    <Directions locale={locale} />
+  </div>
+  <div class="interior">
+    <a
+      class="photo room"
+      href="/assets/locations/gladstone-waiting-area-hq.webp"
+      aria-label={(en ? 'View larger photo. ' : 'Agrandir la photo. ') +
+        location.insideImages![0].alt[locale]}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/locations/gladstone-waiting-area-360.avif 360w, /assets/locations/gladstone-waiting-area-480.avif 480w, /assets/locations/gladstone-waiting-area-720.avif 720w"
+          sizes="min(15rem, 50vw - 1.75rem)"
+        />
+        <img
+          data-full="gladstone-waiting-area-960 960x1280"
+          data-hq="gladstone-waiting-area-hq 1440x1920"
+          src="/assets/locations/gladstone-waiting-area-360.webp"
+          srcset="/assets/locations/gladstone-waiting-area-360.webp 360w, /assets/locations/gladstone-waiting-area-480.webp 480w, /assets/locations/gladstone-waiting-area-720.webp 720w"
+          sizes="min(15rem, 50vw - 1.75rem)"
+          width="360"
+          height="480"
+          alt={location.insideImages![0].alt[locale]}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </a>
+    <a
+      class="photo room"
+      href="/assets/locations/gladstone-treatment-room-hq.webp"
+      aria-label={(en ? 'View larger photo. ' : 'Agrandir la photo. ') +
+        location.insideImages![1].alt[locale]}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/locations/gladstone-treatment-room-360.avif 360w, /assets/locations/gladstone-treatment-room-480.avif 480w, /assets/locations/gladstone-treatment-room-720.avif 720w"
+          sizes="min(15rem, 50vw - 1.75rem)"
+        />
+        <img
+          data-full="gladstone-treatment-room-960 960x1280"
+          data-hq="gladstone-treatment-room-hq 1500x2000"
+          src="/assets/locations/gladstone-treatment-room-360.webp"
+          srcset="/assets/locations/gladstone-treatment-room-360.webp 360w, /assets/locations/gladstone-treatment-room-480.webp 480w, /assets/locations/gladstone-treatment-room-720.webp 720w"
+          sizes="min(15rem, 50vw - 1.75rem)"
+          width="360"
+          height="480"
+          alt={location.insideImages![1].alt[locale]}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </a>
+  </div>
+  <section class="block visit">
+    <h2>Gladstone</h2>
+    <address class="lede">{en ? location.address : location.addressFr}</address>
+    <div class="visit-body">
+      <Schedule locale={locale} showBooking />
+      <div class="visit-notes">
+        <p>{location.notes[locale]}</p>
+        <p>
+          <strong>{words.emailPreferred}{en ? ':' : ' :'}</strong>
+          <a href={'mailto:' + site.email}>{site.email}</a><br /><strong
+            >{words.phoneLabel}{en ? ':' : ' :'}</strong
+          >
+          <a href={site.phoneHref}>{site.phone}</a>
+        </p>
       </div>
     </div>
+    <div class="close-page">
+      <svg
+        class="signature draw"
+        viewBox="4 0 84 106"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        aria-hidden="true"
+        ><path
+          pathLength="1"
+          d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+        ></path></svg
+      ><Directions locale={locale}
+        ><button
+          class="button secondary map-button"
+          type="button"
+          data-map-url={location.mapUrl}
+          data-map-title={en ? 'Map of the Gladstone location' : 'Carte du lieu Gladstone'}
+          data-map-hide={en ? 'Hide map' : 'Masquer la carte'}
+          aria-expanded="false"
+          aria-controls="gladstone-map"
+          aria-describedby="map-note"
+          hidden
+          ><span class="map-action"
+            ><svg
+              class="icon"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              ><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"></path></svg
+            ><span>{en ? 'Show map for Gladstone' : 'Afficher la carte de Gladstone'}</span></span
+          ></button
+        ></Directions
+      >
+      <p class="notice" id="map-note" hidden>
+        {
+          en
+            ? 'Google Maps loads when you show the map. If you leave it open, it loads again when you refresh this page.'
+            : 'Google Maps se charge quand vous affichez la carte. Si vous la laissez ouverte, elle se recharge quand vous actualisez cette page.'
+        }
+      </p>
+      <div id="gladstone-map" hidden></div>
+    </div>
   </section>
-
-  <section class="section section-white">
-    <div class="shell location-grid">
-      <LocationCard
-        locale={locale}
-        location={location}
-        showDetailsLink={false}
-        eagerPhoto
-        headingLevel={2}
+  <figure class="block film" id="walkthrough">
+    <div class="player">
+      <img
+        src={location.entranceVideo.poster!}
+        width="360"
+        height="640"
+        alt=""
+        loading="lazy"
+        decoding="async"
       />
+      <video
+        controls
+        preload="none"
+        playsinline
+        width="540"
+        height="960"
+        aria-label={en
+          ? 'Video walkthrough of the way to the back entrance'
+          : 'Visite en vidéo : comment trouver l’entrée arrière'}
+        aria-describedby="walk-text"
+        poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      >
+        <source src={location.entranceVideo.src!} type="video/mp4" />
+      </video>
     </div>
-  </section>
-
-  <section class="section location-related">
-    <div class="shell content-narrow">
-      <p class="eyebrow">
-        {locale === 'en' ? 'Another Ottawa option' : 'Un autre lieu à Ottawa'}
-      </p>
-      <h2>
-        {
-          locale === 'en'
-            ? `Looking for the ${otherLocation.name.en} location?`
-            : `Vous cherchez le lieu ${otherLocation.name.fr}?`
-        }
-      </h2>
-      <p>
-        {
-          locale === 'en'
-            ? `Compare the address, bookable hours, parking information and current Jane availability for ${otherLocation.area.en}.`
-            : `Comparez l’adresse, les heures de rendez-vous, le stationnement et les disponibilités actuelles dans Jane pour ${otherLocation.area.fr}.`
-        }
-      </p>
-      <a class="text-link" href={otherLocation.path[locale]}>
-        {
-          locale === 'en'
-            ? `View ${otherLocation.name.en} location details`
-            : `Voir les renseignements du lieu ${otherLocation.name.fr}`
-        }<span aria-hidden="true"> →</span>
-      </a>
-    </div>
-  </section>
+    <figcaption id="walk-text">{location.entranceVideoSummary[locale]}</figcaption>
+  </figure>
 </BaseLayout>

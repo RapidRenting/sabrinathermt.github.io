@@ -1,26 +1,33 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BookingCta from '../../../components/BookingCta.astro';
 import { site } from '../../../data/site';
+const locale = 'fr';
 ---
 
 <BaseLayout
   locale="fr"
   title="Confidentialité"
-  description="Comment Sabrina The RMT traite la confidentialité du site, les courriels, les textos, les liens de réservation Jane et les cartes Google facultatives."
+  description="Comment SabrinatheRMT traite la confidentialité du site, les courriels, les textos, les liens de réservation Jane et les cartes Google facultatives."
   path="/fr/confidentialite/"
 >
-  <header class="page-header">
-    <div class="shell content-narrow">
-      <p class="eyebrow">Avis de confidentialité</p>
-      <h1>Un site simple et respectueux de la vie privée</h1>
-      <p class="page-lede">
-        Ce site est conçu pour recueillir le moins de renseignements possible.
-      </p>
-    </div>
+  <header class="intro">
+    <h1>Un site simple et <span>respectueux de la vie privée</span></h1><svg
+      class="title-wave draw"
+      viewBox="0 0 320 54"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+      ></path></svg
+    ><p class="lede">Ce site est conçu pour recueillir le moins de renseignements possible.</p><svg
+      class="vignette"
+      viewBox="0 0 400 300"
+      aria-hidden="true"
+      fill="none"><use href="/assets/river/river.svg#point"></use></svg>
   </header>
-
-  <section class="section section-white">
-    <div class="shell content-narrow prose">
+  <div class="policy prose">
+    <section>
       <h2>Renseignements recueillis sur ce site</h2>
       <p>
         Ce site ne contient aucun formulaire de contact ou d’admission, aucune infolettre, aucun
@@ -30,39 +37,43 @@ import { site } from '../../../data/site';
         protection du site, notamment l’adresse IP, l’heure de la demande, la page demandée et des
         renseignements sur le navigateur.
       </p>
-
+    </section>
+    <section>
       <h2>Statistiques du site</h2>
       <p>
-        Nous utilisons Cloudflare Web Analytics pour comprendre les visites, les pages consultées,
-        les sources de trafic et la performance des pages. Cet outil n’utilise pas de témoins
-        d’analyse et ne suit pas les visiteurs individuels d’un site à l’autre. Votre navigateur
-        transmet à Cloudflare des renseignements sur les pages et leur performance technique. Nous
-        utilisons aussi Google Search Console pour comprendre la présence du site dans la recherche
-        Google. Ces outils ne nous donnent pas accès aux détails des rendez-vous ni aux antécédents
-        de santé dans Jane. En savoir plus sur <a href="https://www.cloudflare.com/web-analytics/"
+        J’utilise Cloudflare Web Analytics pour comprendre les visites, les pages consultées, les
+        sources de trafic et la performance des pages. Cet outil n’utilise pas de témoins d’analyse
+        et ne suit pas les visiteurs individuels d’un site à l’autre. Votre navigateur transmet à
+        Cloudflare des renseignements sur les pages et leur performance technique. J’utilise aussi
+        Google Search Console pour comprendre la présence du site dans la recherche Google. Ces
+        outils ne me donnent pas accès aux détails des rendez-vous ni aux antécédents de santé dans
+        Jane. En savoir plus sur <a href="https://www.cloudflare.com/web-analytics/"
           >Cloudflare Web Analytics</a
         >.
       </p>
-
+    </section>
+    <section>
       <h2>Réservation avec Jane</h2>
       <p>
-        Les boutons de réservation vous dirigent vers le site Jane de Sabrina. Jane est un service
-        distinct qui applique ses propres pratiques de confidentialité. Les renseignements liés aux
+        Les boutons de réservation vous dirigent vers mon site Jane. Jane est un service distinct
+        qui applique ses propres pratiques de confidentialité. Les renseignements liés aux
         rendez-vous et aux antécédents de santé doivent être saisis uniquement dans Jane, et non sur
         ce site ou dans un courriel ordinaire.
       </p>
-
+    </section>
+    <section>
       <h2>Courriel et téléphone</h2>
       <p>
-        Le courriel est le moyen privilégié pour joindre Sabrina, notamment pour les questions
-        générales sur les réservations, les reports, les demandes de rendez-vous et les autres
-        questions non urgentes : <a href={`mailto:${site.email}`}>{site.email}</a>. Prévoyez un
-        délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, vous
-        pouvez appeler ou envoyer un texto au <a href={site.phoneHref}>{site.phone}</a>. Le courriel
-        ordinaire, les textos et la messagerie vocale ne sont pas destinés aux renseignements
-        personnels sur la santé; n’incluez donc aucun détail sur votre santé dans un message.
+        Le courriel est le moyen privilégié pour me joindre, notamment pour les questions générales
+        sur les réservations, les reports, les demandes de rendez-vous et les autres questions non
+        urgentes : <a href={`mailto:${site.email}`}>{site.email}</a>. Prévoyez un délai de réponse
+        de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, vous pouvez texter ou
+        appeler au <a href={site.phoneHref}>{site.phone}</a>. Le courriel ordinaire, les textos et
+        la messagerie vocale ne sont pas destinés aux renseignements personnels sur la santé;
+        n’incluez donc aucun détail sur votre santé dans un message.
       </p>
-
+    </section>
+    <section>
       <h2>Consentement aux textos et confidentialité</h2>
       <p>
         SabrinatheRMT n’envoie pas de textos promotionnels ou publicitaires. Les textos servent
@@ -123,14 +134,15 @@ import { site } from '../../../data/site';
           >.
         </li>
       </ol>
-
-      <h2>Google Maps</h2>
-      <p>
-        Les cartes ne se chargent pas automatiquement. Si vous choisissez « Afficher la carte »,
-        votre navigateur se connecte à Google, qui peut recevoir des renseignements techniques sur
-        votre visite. Vous pouvez utiliser les adresses écrites sans charger de carte.
+    </section>
+    <section>
+      <h2>Google Maps</h2><p>
+        Votre navigateur se connecte à Google quand vous affichez la carte, puis de nouveau si vous
+        actualisez la page en laissant la carte ouverte. Google peut recevoir des renseignements
+        techniques sur votre visite. Vous pouvez utiliser l’adresse écrite sans charger de carte.
       </p>
-
+    </section>
+    <section>
       <h2>Questions et formats accessibles</h2>
       <p>
         Pour une question sur la confidentialité ou pour demander ces renseignements dans un format
@@ -138,7 +150,23 @@ import { site } from '../../../data/site';
           href={`mailto:${site.email}`}>{site.email}</a
         > sans inclure de renseignements personnels sur la santé dans un courriel ou un message vocal.
       </p>
-      <p><em>Dernière mise à jour : 27 septembre 2026.</em></p>
+    </section><p><em>Dernière mise à jour : 12 décembre 2026.</em></p>
+  </div>
+  <div class="close-page">
+    <svg
+      class="signature draw"
+      viewBox="4 0 84 106"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+      ></path></svg
+    ><div class="actions">
+      <BookingCta locale={locale} />
+      <a class="button secondary" href="/fr/contact/">Me joindre</a>
     </div>
-  </section>
+  </div>
 </BaseLayout>

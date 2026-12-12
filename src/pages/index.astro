@@ -1,117 +1,320 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingCta from '../components/BookingCta.astro';
-import LocationCard from '../components/LocationCard.astro';
-import SabrinaPortrait from '../components/SabrinaPortrait.astro';
+import DisclosureSetup from '../components/DisclosureSetup.astro';
 import { homeStructuredData } from '../data/structuredData';
-import FeeSummary from '../components/FeeSummary.astro';
-import WeeklySchedule from '../components/WeeklySchedule.astro';
-import { contact, locations, site } from '../data/site';
+import { appointments, formatFee, site } from '../data/site';
+
+const locale = 'en';
 ---
 
 <BaseLayout
   locale="en"
   title="Registered Massage Therapist in Ottawa"
-  description="Book individualized massage therapy with Sabrina McMorran, Registered Massage Therapist, in Centretown or the Glebe in Ottawa."
+  description="Book individualized massage therapy with Sabrina McMorran, Registered Massage Therapist, on Gladstone Avenue in Centretown, Ottawa."
   path="/"
   structuredData={homeStructuredData('en')}
 >
-  <section class="hero">
-    <div class="shell hero-grid">
-      <div>
-        <p class="eyebrow">Ottawa massage therapy</p>
-        <h1>Sabrina McMorran</h1>
-        <p class="hero-title">Registered Massage Therapist</p>
-        <p class="hero-lede">
-          Individualized care designed around how you move, work and live—at two welcoming Ottawa
-          locations.
-        </p>
-        <div class="hero-actions">
-          <BookingCta locale="en" />
-          <a class="button button-secondary" href="#locations">Choose a location</a>
-        </div>
-        <p class="hero-contact">
-          Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>. For same-day matters,
-          call or text <a href={site.phoneHref}>{site.phone}</a>.
-        </p>
-      </div>
-      <SabrinaPortrait locale="en" variant="hero" />
-    </div>
-  </section>
-
-  <section class="section section-white" id="locations">
-    <div class="shell">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Book in Ottawa</p>
-          <h2>Choose your location</h2>
-        </div>
-        <p>
-          Select the clinic that works best for you. Jane shows current availability, appointment
-          options, fees and policies.
-        </p>
-      </div>
-      <WeeklySchedule locale="en" />
-      <div class="location-grid">
-        {locations.map((location) => <LocationCard locale="en" location={location} />)}
-      </div>
-    </div>
-  </section>
-
-  <FeeSummary locale="en" />
-
-  <section class="section section-white">
-    <div class="shell split">
-      <div class="split-art">
-        <img
-          src="/assets/sabrinathermt-mark-cream-480.webp"
-          srcset="/assets/sabrinathermt-mark-cream-480.webp 480w, /assets/sabrinathermt-mark-cream-800.webp 800w"
-          sizes="(max-width: 860px) calc(100vw - 6rem), 360px"
-          width="800"
-          height="800"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="split-copy">
-        <p class="eyebrow">A thoughtful approach</p>
-        <h2>Meet Sabrina</h2>
-        <p>
-          Sabrina’s background as a competitive dancer inspired her interest in movement and body
-          awareness. Her treatments are individualized and may blend Swedish massage, myofascial
-          work, trigger-point techniques, joint mobilizations and stretching. Treatment may also
-          include work to the muscles around the jaw and temporomandibular joint (TMJ), when
-          appropriate and with your consent.
-        </p>
-        <a class="text-link" href="/meet-sabrina/"
-          >Learn more about Sabrina <span aria-hidden="true">→</span></a
+  <section class="welcome" aria-labelledby="name">
+    <div class="panorama" aria-hidden="true"></div>
+    <div class="nameplate">
+      <div class="portrait">
+        <a
+          class="photo face"
+          href="/assets/sabrina-headshot-hq.webp"
+          aria-label="View larger photo. Portrait of Sabrina McMorran"
+        >
+          <picture>
+            <source
+              type="image/avif"
+              srcset="/assets/sabrina-headshot-480.avif 480w, /assets/sabrina-headshot-720.avif 720w, /assets/sabrina-headshot.avif 960w"
+              sizes="(max-width: 47.99em) clamp(8.5rem, 41vw, 11rem), (max-width: 63.99em) clamp(9rem, 22vw, 12rem), clamp(9.25rem, 16vw, 15rem)"
+            />
+            <img
+              data-hq="sabrina-headshot-hq 2000x2000"
+              src="/assets/sabrina-headshot-480.webp"
+              srcset="/assets/sabrina-headshot-480.webp 480w, /assets/sabrina-headshot-720.webp 720w, /assets/sabrina-headshot.webp 960w"
+              sizes="(max-width: 47.99em) clamp(8.5rem, 41vw, 11rem), (max-width: 63.99em) clamp(9rem, 22vw, 12rem), clamp(9.25rem, 16vw, 15rem)"
+              width="480"
+              height="480"
+              alt="Portrait of Sabrina McMorran"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </a>
+        <svg
+          class="monogram draw"
+          viewBox="4 0 84 106"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          aria-hidden="true"
+          ><path
+            pathLength="1"
+            d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+          ></path></svg
         >
       </div>
+      <h1 id="name"><span>Sabrina</span> <span>McMorran</span></h1>
+    </div>
+    <p class="profession">Registered Massage Therapist</p>
+    <div class="greeting">
+      <p class="motto">Care that meets you <span>where you are.</span></p>
+      <p>
+        New to massage, a little nervous, or just really sore? <span
+          >You’re in the right place.</span
+        >
+      </p>
+    </div>
+    <div class="actions">
+      <BookingCta locale={locale} />
+      <a class="button secondary" href="/locations/centretown-gladstone/"
+        ><svg
+          class="icon"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.6"
+          ><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle
+            cx="12"
+            cy="10"
+            r="2.8"></circle></svg
+        >Where to find me</a
+      >
+    </div>
+    <div class="current">
+      <svg class="ripple draw" viewBox="0 0 860 82" aria-hidden="true">
+        <path
+          pathLength="1"
+          d="M2 42C95 4 161 68 268 40C336 22 365 51 433 43C525 32 567 14 587 36C624 78 550 82 577 43C621-16 744 95 858 33"
+        ></path>
+      </svg>
+      <svg class="canoe" viewBox="0 0 400 180" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#canoe"></use></svg
+      >
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="shell cta-grid">
-      <div>
-        <h2>Ready to book?</h2>
-        <p>Use Jane to view current appointments at Gladstone and Fourth.</p>
-        <ul class="cta-contact">
-          <li>
-            <strong>{contact.en.emailPreferred}:</strong>{' '}
-            <a href={`mailto:${site.email}`}>{site.email}</a>. {contact.en.replyTime}
-          </li>
-          <li>
-            <strong>{contact.en.phoneLabel}:</strong>{' '}
-            <a href={site.phoneHref}>{site.phone}</a>. {contact.en.phoneUse}
-          </li>
-        </ul>
-        <p class="cta-privacy">
-          {contact.en.privacy}{' '}
-          <a href={contact.en.path}>All contact details</a>
-        </p>
-      </div>
-      <BookingCta locale="en" />
+  <section class="glance" id="locations" aria-label="At a glance">
+    <div class="columns">
+      <article id="gladstone">
+        <span class="detail-mark"
+          ><svg
+            class="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"><path d="M2 11 12 2.5 22 11 M5 9v12h14V9M10 21v-6h4v6"></path></svg
+          ></span
+        ><h2>Where</h2><p>
+          <strong>481&nbsp;Gladstone Avenue</strong><br />The entrance is around <span class="keep"
+            >the back.</span
+          >
+        </p><a href="/locations/centretown-gladstone/">Location details</a>
+      </article>
+      <article>
+        <span class="detail-mark"
+          ><svg
+            class="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            ><circle cx="12" cy="12" r="9.5"></circle><path d="M12 6v6l4 3"></path></svg
+          ></span
+        ><h2>Hours</h2><p>
+          <strong>Monday to Thursday</strong><br />Plus some <span class="keep"
+            >Fridays and Sundays.</span
+          >
+        </p><a rel="external" href={site.booking.main}
+          >See my open times on Jane<span aria-hidden="true">&nbsp;↗</span><span class="sr">
+            (opens Jane)</span
+          ></a
+        >
+      </article>
+      <article>
+        <span class="detail-mark"
+          ><svg
+            class="icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            ><path
+              d="M17 6.5c-1-1.2-2.7-2-5-2-6.5 0-7.8 6.4-.2 7.4 7.8 1 6.6 7.6-.2 7.6-2.2 0-4-.7-5-2.4M12 1.5v21"
+            ></path></svg
+          ></span
+        ><h2>Fees</h2><p>
+          <strong
+            >{appointments[0].minutes}, {appointments[1].minutes} or {appointments[2].minutes} minutes</strong
+          ><br />{formatFee(appointments[0].fee, locale)} to {
+            formatFee(appointments[2].fee, locale)
+          } before tax.
+        </p><a href="/services/">See services and pricing</a>
+      </article>
     </div>
+  </section>
+
+  <section class="first soft" aria-labelledby="first-heading">
+    <h2 id="first-heading">First massage? <span>Here’s what to know</span></h2>
+    <p class="lede">
+      Lots of people have questions they’d rather not ask out loud. Here are the ones I hear most.
+    </p>
+    <svg class="flowers" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+      ><use href="/assets/river/river.svg#blossoms"></use></svg
+    >
+    <div class="notes prose">
+      <div class="answers">
+        <details open id="clothing">
+          <summary>How much clothing do I need to take off?</summary>
+          <p>
+            Only what you’re comfortable with. Lots of people keep their underwear on, and you’re
+            welcome to keep your bra or sports bra on too. I’ll step out while you get settled under
+            the sheet, and only the area I’m working on is uncovered. If you’d rather stay in shorts
+            and a t&#8209;shirt, I can work over&nbsp;clothing.
+          </p>
+        </details>
+        <details open id="speaking-up">
+          <summary>Is it rude to tell you something doesn’t feel good?</summary>
+          <p>
+            Not at all. I want to know. “That’s a bit much” or “can you go lighter there?” is all
+            you need to say. If speaking up is hard for you, tell me at the start and I’ll check in
+            with you as we go. You can ask me to stop at any point.
+          </p>
+        </details>
+        <details open id="shaving">
+          <summary>What if I haven’t shaved?</summary>
+          <p>
+            I promise I don’t notice or care. Body hair, dry skin, scars, cold feet: none of it
+            changes your massage. If there’s a spot you’d rather I skip, just tell&nbsp;me.
+          </p>
+        </details>
+        <details open id="noises">
+          <summary>What if I make noises or fall asleep?</summary>
+          <p>
+            A sigh, a growling stomach, even a little snoring all happen, usually because your body
+            is finally relaxing. You don’t have to make conversation either. Chat if you want to, or
+            don’t say a word.
+          </p>
+        </details>
+      </div>
+      <div lang="fr">
+        <h3>En français.</h3>{' '}
+        <p>Je peux aussi vous traiter en&nbsp;français.</p>
+      </div>
+      <DisclosureSetup />
+    </div>
+  </section>
+
+  <section class="short-bio soft" aria-labelledby="bio-heading">
+    <svg class="loop draw" viewBox="-275 0 640 112" aria-hidden="true">
+      <path
+        pathLength="1"
+        d="M-271 61C-159 -11 -95 128 10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35C144 -32 231 112 360 36"
+      ></path>
+    </svg>
+    <h2 id="bio-heading">About me</h2>
+    <div class="bio-body">
+      <a
+        class="photo sign"
+        href="/assets/sabrina-sign-hq.webp"
+        aria-label="View larger photo. Sabrina giving a thumbs up beside her purple SabrinatheRMT sign, which says “Entrance around back”"
+      >
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/assets/sabrina-sign-360.avif 360w, /assets/sabrina-sign-480.avif 480w, /assets/sabrina-sign-720.avif 720w"
+            sizes="(min-width: 48em) clamp(12rem, 20vw, 15rem), min(13rem, 58vw)"
+          />
+          <img
+            data-hq="sabrina-sign-hq 1600x2000"
+            src="/assets/sabrina-sign-480.webp"
+            srcset="/assets/sabrina-sign-360.webp 360w, /assets/sabrina-sign-480.webp 480w, /assets/sabrina-sign-720.webp 720w"
+            sizes="(min-width: 48em) clamp(12rem, 20vw, 15rem), min(13rem, 58vw)"
+            width="480"
+            height="600"
+            alt="Sabrina giving a thumbs up beside her purple SabrinatheRMT sign, which says “Entrance around back”"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <div>
+        <p>
+          I’ve been an RMT in Ottawa since 2021, and some of my favourite clients are people who put
+          off booking because they weren’t sure what to expect. I get it. Lying on a table while
+          someone new works on your sore neck is a big ask. So we talk first. I’ll explain what I’m
+          doing, check in about pressure, and adjust if something doesn’t feel right. <strong
+            >You’re in charge the whole time.</strong
+          >
+        </p><a class="text-link" href="/meet-sabrina/">Read more about me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ready" aria-labelledby="ready-heading">
+    <span class="tabby"
+      ><picture>
+        <source
+          type="image/avif"
+          srcset="/assets/cats/cat-tabby-120.avif 120w, /assets/cats/cat-tabby-240.avif 240w"
+          sizes="5.5rem"
+        />
+        <img
+          src="/assets/cats/cat-tabby-240.webp"
+          srcset="/assets/cats/cat-tabby-120.webp 120w, /assets/cats/cat-tabby-240.webp 240w"
+          sizes="5.5rem"
+          width="240"
+          height="240"
+          alt="One of my cats, a brown tabby, looking straight ahead with wide green eyes and red leaves behind"
+          loading="lazy"
+          decoding="async"
+          data-viewer="off"
+        />
+      </picture></span
+    >
+    <h2 id="ready-heading">Ready <span class="keep">to book?</span></h2>
+    <p>Use Jane to see available <span class="keep">appointments.</span></p>
+    <div class="actions"><BookingCta locale={locale} /></div>
+    <div class="contact-lines">
+      <p>
+        <strong>Email (preferred):</strong>{' '}
+        <a href={'mailto:' + site.email}>{site.email}</a>.<br />Please allow 1 to 2 business days
+        for me <span class="keep">to reply.</span>
+      </p>
+      <p>
+        <strong>Text or call:</strong>{' '}
+        <a href={site.phoneHref}>{site.phone}</a>.<br />For same-day matters, like running late for <span
+          class="keep">an appointment.</span
+        >
+      </p>
+    </div>
+    <p class="notice">
+      Please don’t include personal health information in emails, text messages or voicemail. <a
+        href="/contact/">All contact details</a
+      >
+    </p>
   </section>
 </BaseLayout>

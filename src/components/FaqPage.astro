@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingCta from './BookingCta.astro';
+import FaqAnswer from './FaqAnswer.astro';
+import DisclosureSetup from './DisclosureSetup.astro';
+import faqData from '../data/faqs.json';
+import { faqStructuredData } from '../data/structuredData';
+import { contact, site, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+const words = contact[locale];
+const groups = [
+  {
+    id: 'appointment',
+    title: en ? 'Before your appointment' : 'Avant votre rendez-vous',
+    topics: ['first-appointment', 'referral', 'minors', 'what-to-expect', 'prepare'],
+  },
+  {
+    id: 'treatment',
+    title: en ? 'During your massage' : 'Pendant votre massage',
+    topics: ['treatment-preferences', 'pregnancy', 'tmj-treatment'],
+  },
+  {
+    id: 'visit',
+    title: en ? 'Hours and location' : 'Heures et lieu',
+    topics: ['hours', 'locations-parking', 'accessibility'],
+  },
+  {
+    id: 'policies',
+    title: en ? 'Booking and payment' : 'Réservation et paiement',
+    topics: ['booking', 'cancellation', 'payment', 'gift-cards', 'insurance', 'contact'],
+  },
+];
+// Keep each question in its original language pair. New CMS entries remain visible
+// in the final group until assigned a specific topic.
+const sections = groups.map((group) => ({
+  ...group,
+  items: faqData.faqs.filter(
+    (item) =>
+      group.topics.includes(item.id) ||
+      (group.id === 'policies' && !groups.some((g) => g.topics.includes(item.id))),
+  ),
+}));
+const details = en ? 'All contact details' : 'Toutes les coordonnées';
+---
+
+<BaseLayout
+  locale={locale}
+  path={en ? '/faq/' : '/fr/faq/'}
+  title={en ? 'Frequently Asked Questions' : 'Foire aux questions'}
+  description={en
+    ? 'Answers about booking, cancellations, payment, insurance receipts, gift cards, accessibility and first appointments with SabrinatheRMT in Ottawa.'
+    : 'Réponses sur la réservation, les annulations, le paiement, les reçus d’assurance, les cartes-cadeaux, l’accessibilité et le premier rendez-vous à Ottawa.'}
+  structuredData={faqStructuredData(locale)}
+>
+  <header class="intro">
+    <h1>{en ? 'Frequently asked' : 'Foire aux'} <span>questions</span></h1><svg
+      class="title-wave draw"
+      viewBox="0 0 320 54"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+      ></path></svg
+    ><p class="lede">
+      {
+        en
+          ? 'A few practical details to help you feel prepared before your appointment.'
+          : 'Quelques détails pratiques pour vous aider à vous préparer à votre rendez-vous.'
+      }
+    </p><div class="scenery" aria-hidden="true">
+      <svg class="bank-a" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#migration"></use></svg
+      ><svg class="bank-b" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#family"></use></svg
+      >
+    </div>
+  </header>
+  <div class="faq-content">
+    {
+      sections.map(
+        ({ id, title, items }) =>
+          items.length > 0 && (
+            <section id={id}>
+              <h2>{title}</h2>
+              <div class="answers">
+                {items.map((item) => (
+                  <details open id={item.id}>
+                    <summary>{item[locale].question}</summary>
+                    <FaqAnswer locale={locale} text={item[locale].answer} />
+                  </details>
+                ))}
+              </div>
+            </section>
+          ),
+      )
+    }
+    <section class="faq-contact">
+      <h2>{en ? 'Need to reach me?' : 'Besoin de me joindre?'}</h2>
+      <ul class="contact-summary">
+        <li>
+          <strong>{words.emailPreferred}{en ? ':' : ' :'}</strong>{' '}
+          <a href={'mailto:' + site.email}>{site.email}</a>. {words.replyTime}
+        </li>
+        <li>
+          <strong>{words.phoneLabel}{en ? ':' : ' :'}</strong>{' '}
+          <a href={site.phoneHref}>{site.phone}</a>. {words.phoneUse}
+        </li>
+      </ul>
+      <p class="notice">{words.privacy} <a href={words.path}>{details}</a></p>
+    </section>
+    <DisclosureSetup />
+  </div>
+  <figure class="nap">
+    <a
+      class="photo couch"
+      href="/assets/cats/cat-couch-640.webp"
+      aria-label={en
+        ? 'View larger photo. My black-and-white cat asleep on the couch, paws in the air'
+        : 'Agrandir la photo. Mon chat noir et blanc endormi sur le canapé, les pattes en l’air'}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/cats/cat-couch-320.avif 320w, /assets/cats/cat-couch-640.avif 640w"
+          sizes="min(18rem, 80vw)"
+        />
+        <img
+          src="/assets/cats/cat-couch-320.webp"
+          srcset="/assets/cats/cat-couch-320.webp 320w, /assets/cats/cat-couch-640.webp 640w"
+          sizes="min(18rem, 80vw)"
+          width="320"
+          height="128"
+          alt={en
+            ? 'My black-and-white cat asleep on the couch, paws in the air'
+            : 'Mon chat noir et blanc endormi sur le canapé, les pattes en l’air'}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </a>
+    <figcaption>
+      {
+        en
+          ? 'You made it to the end! He tapped out around question two.'
+          : 'Vous avez tout lu jusqu’à la fin! Lui, il a abandonné vers la deuxième question.'
+      }
+    </figcaption>
+  </figure>
+  <div class="close-page">
+    <svg
+      class="signature draw"
+      viewBox="4 0 84 106"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+      ></path></svg
+    ><div class="actions">
+      <BookingCta locale={locale} />
+      <a class="button secondary" href={words.path}>{details}</a>
+    </div>
+  </div>
+</BaseLayout>

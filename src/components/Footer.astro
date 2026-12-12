@@ -1,98 +1,58 @@
 ---
-import { contact, site, type Locale } from '../data/site';
-
+import Brand from './Brand.astro';
+import { contact, locations, site, type Locale } from '../data/site';
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
+const en = locale === 'en';
+const prefix = en ? '' : '/fr';
+const words = contact[locale];
 ---
 
-<footer class="site-footer">
-  <div class="shell footer-grid">
-    <div>
-      <img
-        class="footer-mark"
-        src="/assets/sabrinathermt-mark-cream-160.webp"
-        width="160"
-        height="160"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-      <p class="footer-name">Sabrina McMorran, RMT</p>
-      <p>
-        {
-          locale === 'en'
-            ? 'Individualized massage therapy in Ottawa.'
-            : 'Massothérapie individualisée à Ottawa.'
+<footer>
+  <div class="colophon">
+    <div class="practice">
+      <Brand locale={locale} />
+      <p>{site.practitioner}, RMT</p>
+      <address>
+        <a href={locations[0].path[locale]}
+          >{en ? '481 Gladstone Avenue' : '481, avenue Gladstone'}</a
+        >, <span class="keep">{en ? 'Ottawa, ON K1R 5N7' : 'Ottawa (Ontario) K1R 5N7'}</span><br />{
+          en ? 'The entrance is around the back.' : 'L’entrée se trouve à l’arrière.'
         }
-      </p>
+      </address>
     </div>
-    <div>
-      <h2>{locale === 'en' ? 'Contact' : 'Coordonnées'}</h2>
-      <p>
-        {contact[locale].phoneLabel}{locale === 'en' ? ':' : '\u00a0:'}{' '}
-        <a href={site.phoneHref}>{site.phone}</a>
-      </p>
-      <p>
-        {contact[locale].emailPreferred}{locale === 'en' ? ':' : '\u00a0:'}{' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
-      <p class="small">{contact[locale].privacy}</p>
-    </div>
-    <div>
-      <h2>{locale === 'en' ? 'Information' : 'Renseignements'}</h2>
-      <ul class="footer-links">
-        <li><a href={contact[locale].path}>{contact[locale].navLabel}</a></li>
-        <li>
-          <a href={locale === 'en' ? '/services/' : '/fr/services/'}
-            >{locale === 'en' ? 'Services & pricing' : 'Services et tarifs'}</a
-          >
-        </li>
-        <li>
-          <a href={locale === 'en' ? '/services/#gift-cards' : '/fr/services/#gift-cards'}
-            >{locale === 'en' ? 'Gift cards' : 'Cartes-cadeaux'}</a
-          >
-        </li>
-        <li>
-          <a
-            href={locale === 'en'
-              ? '/locations/centretown-gladstone/'
-              : '/fr/lieux/centre-ville-gladstone/'}
-            >{locale === 'en' ? 'Centretown / Gladstone' : 'Centre-ville / Gladstone'}</a
-          >
-        </li>
-        <li>
-          <a href={locale === 'en' ? '/locations/glebe-fourth/' : '/fr/lieux/glebe-fourth/'}
-            >{locale === 'en' ? 'Glebe / Fourth' : 'Glebe / Fourth'}</a
-          >
-        </li>
-        <li>
-          <a href={locale === 'en' ? '/privacy/' : '/fr/confidentialite/'}
-            >{locale === 'en' ? 'Privacy' : 'Confidentialité'}</a
-          >
-        </li>
-        <li>
-          <a href={site.registerUrl} rel="external"
-            >{
-              locale === 'en'
-                ? 'CMTO Public Register'
-                : 'Registre public de l’Ordre des massothérapeutes de l’Ontario'
-            }</a
-          >
-        </li>
-      </ul>
+    <div class="correspondence">
+      <div class="reach">
+        <span
+          >{words.emailPreferred}{en ? ' ' : ' : '}<a href={'mailto:' + site.email}>{site.email}</a
+          ></span
+        ><span>{words.phoneLabel}{en ? ' ' : ' : '}<a href={site.phoneHref}>{site.phone}</a></span>
+      </div>
+      <p class="notice">{words.privacy}</p>
     </div>
   </div>
-  <div class="shell footer-bottom">
-    <p>© {new Date().getFullYear()} Sabrina The RMT</p>
-    <p>
-      {
-        locale === 'en'
-          ? 'Accessible information is available on request.'
-          : 'Les renseignements sont offerts dans un format accessible sur demande.'
-      }
-    </p>
-  </div>
+  <nav aria-label={en ? 'More information' : 'Renseignements'}>
+    <a href={prefix + '/faq/#cancellation'}
+      >{en ? 'Cancellation policy' : 'Politique d’annulation'}</a
+    >
+    <a href={prefix + '/faq/#insurance'}>{en ? 'Insurance receipts' : 'Reçus pour l’assurance'}</a>
+    <a href={prefix + '/services/#gift-cards'}>{en ? 'Gift cards' : 'Cartes-cadeaux'}</a>
+    <a rel="external" href={site.registerUrl}
+      >{
+        en ? 'CMTO Public Register' : 'Registre public de l’Ordre des massothérapeutes de l’Ontario'
+      }<span aria-hidden="true">&nbsp;↗</span><span class="sr"
+        >{en ? ' (opens the CMTO register)' : ' (ouvre le registre de l’Ordre)'}</span
+      ></a
+    >
+    <a href={en ? '/privacy/' : '/fr/confidentialite/'}>{en ? 'Privacy' : 'Confidentialité'}</a>
+  </nav>
+  <p class="notice">
+    {
+      en
+        ? 'Accessible information is available on request.'
+        : 'Les renseignements sont offerts dans un format accessible sur demande.'
+    }
+  </p>
 </footer>

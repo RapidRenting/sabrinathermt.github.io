@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingCta from './BookingCta.astro';
+import Schedule from './Schedule.astro';
 import { contactStructuredData } from '../data/structuredData';
 import { contact, locations, site, type Locale } from '../data/site';
 
@@ -15,55 +16,46 @@ const copy = {
   en: {
     title: 'Contact Sabrina',
     description:
-      'Email, phone and location details for Sabrina McMorran, Registered Massage Therapist in Ottawa. Email is preferred; call or text for same-day matters.',
-    eyebrow: 'Get in touch',
-    heading: 'Contact Sabrina',
-    lede: 'Email is the best way to reach Sabrina with questions. For same-day matters, call or text. To book, cancel or manage an appointment, use Jane.',
-    emailButton: 'Email Sabrina',
+      'Email, phone and location details for Sabrina McMorran, Registered Massage Therapist in Ottawa. Email is preferred; text or call for same-day matters.',
+    heading: 'Contact me',
+    lede: 'Email is the best way to reach me with questions. For same-day matters, text or call me. To book, cancel or manage an appointment, use Jane.',
     emailFor:
-      'Best for booking questions, rescheduling, appointment requests, including 30-minute appointments and request-only days, and gift cards in other amounts.',
-    phoneFor: 'For anything that is not same-day, email is the better option.',
-    privacyHeading: 'Privacy',
+      'Best for booking questions, rescheduling, appointment requests and gift cards in other amounts.',
+    phoneFor: 'For anything that isn’t same-day, email is better.',
     privacyLink: 'Read the privacy notice',
-    bookingEyebrow: 'Booking',
-    bookingHeading: 'Book, cancel or manage an appointment',
     bookingText:
-      'Jane shows current availability, appointment options, fees and policies for both locations. Use it to book, cancel or manage standard appointments and to enter your health-history information.',
+      'Jane shows current availability, appointment options, fees and policies. You can use it to book, cancel or manage standard appointments and enter your health-history information.',
     faqLink: 'Read frequently asked questions',
-    locationsEyebrow: 'Locations',
-    locationsHeading: 'Where to find Sabrina',
-    hours: 'Bookable hours',
+    locationsHeading: 'Where to find me',
+    hoursLink: 'See my open times on Jane',
     directions: 'Get directions',
     details: 'Location details',
   },
   fr: {
     title: 'Joindre Sabrina',
     description:
-      'Courriel, téléphone et adresses de Sabrina McMorran, massothérapeute inscrite à Ottawa. Le courriel est à privilégier; appelez ou envoyez un texto pour les questions du jour même.',
-    eyebrow: 'Coordonnées',
-    heading: 'Joindre Sabrina',
-    lede: 'Le courriel est le meilleur moyen de poser vos questions à Sabrina. Pour les questions du jour même, appelez ou envoyez un texto. Pour prendre, annuler ou gérer un rendez-vous, utilisez Jane.',
-    emailButton: 'Écrire à Sabrina',
+      'Courriel, téléphone et adresse de Sabrina McMorran, massothérapeute inscrite à Ottawa. Le courriel est à privilégier; textez ou appelez pour les questions du jour même.',
+    heading: 'Me joindre',
+    lede: 'Le courriel est le meilleur moyen de me poser vos questions. Pour les questions du jour même, textez ou appelez. Pour prendre, annuler ou gérer un rendez-vous, utilisez Jane.',
     emailFor:
-      'À privilégier pour les questions de réservation, les reports, les demandes de rendez-vous, y compris les rendez-vous de 30 minutes et les journées sur demande, et les cartes-cadeaux d’un autre montant.',
+      'À privilégier pour les questions de réservation, les reports, les demandes de rendez-vous et les cartes-cadeaux d’un autre montant.',
     phoneFor: 'Pour tout ce qui ne concerne pas le jour même, le courriel est la meilleure option.',
-    privacyHeading: 'Confidentialité',
     privacyLink: 'Lire l’avis de confidentialité',
-    bookingEyebrow: 'Réservation',
-    bookingHeading: 'Prendre, annuler ou gérer un rendez-vous',
     bookingText:
-      'Jane présente les disponibilités, les options de rendez-vous, les tarifs et les politiques à jour pour les deux lieux. Utilisez Jane pour prendre, annuler ou gérer les rendez-vous réguliers et transmettre vos antécédents de santé.',
+      'Jane présente les disponibilités, les options de rendez-vous, les tarifs et les politiques à jour. Utilisez Jane pour prendre, annuler ou gérer les rendez-vous réguliers et transmettre vos antécédents de santé.',
     faqLink: 'Lire la foire aux questions',
-    locationsEyebrow: 'Lieux',
-    locationsHeading: 'Où trouver Sabrina',
-    hours: 'Heures de rendez-vous',
+    locationsHeading: 'Où me trouver',
+    hoursLink: 'Voir mes disponibilités sur Jane',
     directions: 'Itinéraire',
-    details: 'Renseignements',
+    details: 'Détails sur le lieu',
   },
 }[locale];
 
 const privacyPath = locale === 'en' ? '/privacy/' : '/fr/confidentialite/';
 const faqPath = locale === 'en' ? '/faq/' : '/fr/faq/';
+
+const en = locale === 'en';
+const location = locations[0];
 ---
 
 <BaseLayout
@@ -73,89 +65,85 @@ const faqPath = locale === 'en' ? '/faq/' : '/fr/faq/';
   path={words.path}
   structuredData={contactStructuredData(locale)}
 >
-  <header class="page-header">
-    <div class="shell content-narrow">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h1>{copy.heading}</h1>
-      <p class="page-lede">{copy.lede}</p>
-      <div class="hero-actions">
-        <a class="button" href={`mailto:${site.email}`}>{copy.emailButton}</a>
-        <a class="button button-secondary" href={site.phoneHref}>
-          {`${words.phoneLabel} ${site.phone}`}
-        </a>
-      </div>
+  <header class="intro">
+    <h1>{copy.heading}</h1><svg class="title-wave draw" viewBox="0 0 320 54" aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+      ></path></svg
+    ><p class="lede">{copy.lede}</p><div class="scenery" aria-hidden="true">
+      <svg class="bank-a" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#street"></use></svg
+      ><svg class="bank-b" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#gladstone"></use></svg
+      >
     </div>
   </header>
-
-  <section class="section section-white">
-    <div class="shell content-wide">
-      <div class="contact-methods">
-        <article class="contact-card">
-          <h2 class="contact-card-title">{words.emailPreferred}</h2>
-          <p class="contact-value"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p>{words.replyTime}</p>
-          <p>{copy.emailFor}</p>
-        </article>
-        <article class="contact-card">
-          <h2 class="contact-card-title">{words.phoneLabel}</h2>
-          <p class="contact-value"><a href={site.phoneHref}>{site.phone}</a></p>
-          <p>{words.phoneUse}</p>
-          <p>{copy.phoneFor}</p>
-        </article>
+  <div class="methods">
+    <section class="method">
+      <svg class="vignette" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#post"></use></svg
+      >
+      <h2>{words.emailPreferred}</h2>
+      <p class="value"><a href={'mailto:' + site.email}>{site.email}</a></p>
+      <p>{words.replyTime}</p>
+      <p>{copy.emailFor}</p>
+    </section>
+    <section class="method">
+      <svg class="vignette" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+        ><use href="/assets/river/river.svg#call"></use></svg
+      >
+      <h2>{words.phoneLabel}</h2>
+      <p class="value"><a href={site.phoneHref}>{site.phone}</a></p>
+      <p>{words.phoneUse}</p>
+      <p>{copy.phoneFor}</p>
+    </section>
+  </div>
+  <p class="notice">{words.privacy} <a href={privacyPath}>{copy.privacyLink}</a></p>
+  <section class="block visit">
+    <div class="visit-body">
+      <div class="address-copy">
+        <h2>{copy.locationsHeading}</h2>
+        <address class="lede">{en ? location.address : location.addressFr}</address>
+        <p>{location.entrance[locale]}</p>
       </div>
-      <div class="callout contact-privacy">
-        <strong>{copy.privacyHeading}{locale === 'fr' ? ' :' : ':'}</strong>{' '}
-        {words.privacy}{' '}
-        <a href={privacyPath}>{copy.privacyLink}</a>.
-      </div>
+      <Schedule locale={locale} />
+    </div>
+    <div class="related">
+      <a rel="external" href={site.booking.main}
+        >{copy.hoursLink}<span aria-hidden="true">&nbsp;↗</span><span class="sr"
+          >{en ? ' (opens Jane)' : ' (ouvre Jane)'}</span
+        ></a
+      ><a href={location.path[locale]}>{copy.details}</a><a
+        rel="external"
+        href={location.directionsUrl}
+        >{copy.directions}<span aria-hidden="true">&nbsp;↗</span><span class="sr"
+          >{en ? ' (opens Google Maps)' : ' (ouvre Google Maps)'}</span
+        ></a
+      >
     </div>
   </section>
-
-  <section class="section">
-    <div class="shell content-narrow">
-      <p class="eyebrow">{copy.bookingEyebrow}</p>
-      <h2 class="contact-section-heading">{copy.bookingHeading}</h2>
-      <p>{copy.bookingText}</p>
-      <div class="cta-actions">
+  <section class="block manage">
+    <h2>
+      {en ? 'Book, cancel or manage' : 'Prendre, annuler ou gérer'}{' '}
+      <span class="keep">{en ? 'an appointment' : 'un rendez-vous'}</span>
+    </h2>
+    <p>{copy.bookingText}</p>
+    <div class="close-page">
+      <svg
+        class="signature draw"
+        viewBox="4 0 84 106"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        aria-hidden="true"
+        ><path
+          pathLength="1"
+          d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+        ></path></svg
+      ><div class="actions">
         <BookingCta locale={locale} />
-        <a class="button button-secondary" href={faqPath}>{copy.faqLink}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-white">
-    <div class="shell content-wide">
-      <p class="eyebrow">{copy.locationsEyebrow}</p>
-      <h2 class="contact-section-heading">{copy.locationsHeading}</h2>
-      <div class="contact-locations">
-        {
-          locations.map((location) => (
-            <article class="contact-location">
-              <h3>{location.name[locale]}</h3>
-              {'venue' in location && <p class="venue">{location.venue}</p>}
-              <address>{locale === 'en' ? location.address : location.addressFr}</address>
-              <p class="contact-location-subheading">{copy.hours}</p>
-              <dl class="hours">
-                {location.hours[locale].map(([day, time]) => (
-                  <>
-                    <dt>{day}</dt>
-                    <dd>{time}</dd>
-                  </>
-                ))}
-              </dl>
-              <p class="contact-location-links">
-                <a class="text-link" href={location.directionsUrl} rel="external">
-                  {copy.directions}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-                <a class="text-link" href={location.path[locale]}>
-                  {copy.details}
-                  <span aria-hidden="true"> →</span>
-                </a>
-              </p>
-            </article>
-          ))
-        }
+        <a class="button secondary" href={faqPath}>{copy.faqLink}</a>
       </div>
     </div>
   </section>
