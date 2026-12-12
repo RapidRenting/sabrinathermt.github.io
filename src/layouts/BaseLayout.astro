@@ -1,9 +1,14 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import WebAnalytics from '../components/WebAnalytics.astro';
 import { routePairs, site, type Locale } from '../data/site';
 import '../styles/global.css';
+// The same files global.css names for Latin Fraunces and Figtree, so each preload and the
+// stylesheet share a URL.
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2?url';
+import figtreeLatin from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 interface Props {
   locale: Locale;
@@ -25,7 +30,7 @@ const {
   description,
   path,
   image = defaultImage,
-  imageAlt = 'Sabrina The RMT',
+  imageAlt = 'SabrinatheRMT',
   structuredData,
   notFound = false,
 } = Astro.props;
@@ -34,7 +39,30 @@ const alternatePath = notFound ? (locale === 'en' ? '/fr/' : '/') : routePairs[p
 if (!alternatePath) throw new Error(`Missing language equivalent for ${path}`);
 const alternate = new URL(alternatePath, site.origin).href;
 const englishPath = locale === 'en' ? path : alternatePath;
+const pageClasses: Record<string, string> = {
+  '/': 'home',
+  '/locations/centretown-gladstone/': 'location',
+  '/services/': 'services',
+  '/meet-sabrina/': 'meet-sabrina',
+  '/faq/': 'faq',
+  '/contact/': 'contact',
+  '/privacy/': 'privacy',
+};
 const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
+// Review copies are built with PUBLIC_UAT=1: they show a banner and stay out of search results.
+const isUat = import.meta.env.PUBLIC_UAT === '1';
+// The French home link includes any review subfolder when this is a preview build.
+const frenchNotFound = `(function (t, d) {
+  const home = t?.content.querySelector('.brand')?.getAttribute('href');
+  if (!home || !location.pathname.startsWith(home)) return;
+  d.documentElement.lang = 'fr-CA';
+  d.title = t.dataset.title;
+  d.querySelectorAll('body > .skip, body > .mast, body > main, body > footer')
+    .forEach(function (e) { e.remove(); });
+  // The page's own scripts (the menu button) run once, after this, on whichever header is shown.
+  t.content.querySelectorAll('script').forEach(function (e) { e.remove(); });
+  t.replaceWith(t.content);
+})(document.getElementById('fr-page'), document);`;
 ---
 
 <!doctype html>
@@ -42,11 +70,16 @@ const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#5b3a5d" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="../scripts/site.js"></script>
+    <meta name="theme-color" content="#fff6ea" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="description" content={description} />
     {
-      notFound ? (
-        <meta name="robots" content="noindex" />
+      notFound || isUat ? (
+        <meta name="robots" content="noindex, nofollow" />
       ) : (
         <>
           <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -61,6 +94,8 @@ const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
         </>
       )
     }
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={figtreeLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{pageTitle}</title>
@@ -87,12 +122,61 @@ const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
       )
     }
   </head>
-  <body>
+  <body class={notFound ? 'error-page' : pageClasses[englishPath]}>
+    {
+      isUat && (
+        <div class="uat-banner" role="note">
+          <strong>
+            {locale === 'en' ? 'Preview copy for review.' : 'Version d’essai pour révision.'}
+          </strong>{' '}
+          {locale === 'en'
+            ? 'Details here may not be final. The live website is'
+            : 'Les renseignements peuvent ne pas être définitifs. Le site officiel est'}{' '}
+          <a href={site.origin}>sabrinathermt.com</a>.
+        </div>
+      )
+    }
     <Header locale={locale} currentPath={path} alternatePath={alternatePath} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
+    <PhotoViewer />
+    {
+      /* The 404 page is one file for every address. Under /fr/ the French header, content and
+         footer replace the English ones before the page is first shown, so nothing moves. */
+      notFound && (
+        <>
+          <template id="fr-page" data-title={`Page introuvable | ${site.name}`}>
+            <Header locale="fr" currentPath={path} alternatePath="/" />
+            <main id="main" tabindex="-1">
+              <slot name="fr" />
+            </main>
+            <Footer locale="fr" />
+          </template>
+          <script is:inline set:html={frenchNotFound} />
+        </>
+      )
+    }
     <WebAnalytics />
   </body>
 </html>
+
+<style>
+  .uat-banner {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 1rem 1rem;
+    color: #2e2b28;
+    background: #ffd166;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .uat-banner a {
+    color: inherit;
+    font-weight: 700;
+  }
+</style>

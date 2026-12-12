@@ -4,33 +4,33 @@
       "id": "first-appointment",
       "en": {
         "question": "What should I book for my first appointment?",
-        "answer": "Please choose an initial appointment when booking your first visit with Sabrina. Jane lists the current appointment options and availability."
+        "answer": "Please choose an initial appointment when booking your first visit with me. Jane lists the current appointment options and availability."
       },
       "fr": {
         "question": "Que dois-je réserver pour mon premier rendez-vous?",
-        "answer": "Pour votre première visite avec Sabrina, veuillez choisir un rendez-vous initial. Jane présente les options de rendez-vous et les disponibilités à jour."
+        "answer": "Pour votre première visite avec moi, veuillez choisir un rendez-vous initial. Jane présente les options de rendez-vous et les disponibilités à jour."
       }
     },
     {
       "id": "referral",
       "en": {
         "question": "Do I need a doctor’s referral?",
-        "answer": "No. You don’t need a referral to see Sabrina. Some insurance plans require one for reimbursement, so please check with your insurance provider."
+        "answer": "No. You don’t need a referral to see me. Some insurance plans require one for reimbursement, so please check with your insurance provider."
       },
       "fr": {
         "question": "Ai-je besoin d’une recommandation d’un médecin?",
-        "answer": "Non. Vous n’avez pas besoin d’une recommandation pour consulter Sabrina. Certains régimes d’assurance en exigent une pour le remboursement; vérifiez auprès de votre assureur."
+        "answer": "Non. Vous n’avez pas besoin d’une recommandation pour me consulter. Certains régimes d’assurance en exigent une pour le remboursement; vérifiez auprès de votre assureur."
       }
     },
     {
       "id": "minors",
       "en": {
-        "question": "Does Sabrina treat minors?",
-        "answer": "Yes. Clients 16 and older can attend on their own, as long as they understand the proposed treatment and can give informed consent. Clients under 16 should come to their appointment with a parent or guardian."
+        "question": "Do you treat minors?",
+        "answer": "Yes. If you’re under 16, a legal guardian should be present for at least the beginning of your treatment."
       },
       "fr": {
-        "question": "Sabrina traite-t-elle les mineurs?",
-        "answer": "Oui. Les clients de 16 ans et plus peuvent venir seuls, pourvu qu’ils comprennent le traitement proposé et puissent donner un consentement éclairé. Les clients de moins de 16 ans devraient être accompagnés d’un parent ou d’un tuteur à leur rendez-vous."
+        "question": "Traitez-vous les mineurs?",
+        "answer": "Oui. Si vous avez moins de 16 ans, un tuteur légal devrait être présent au moins au début de votre traitement."
       }
     },
     {
@@ -48,143 +48,143 @@
       "id": "prepare",
       "en": {
         "question": "How should I prepare for my appointment?",
-        "answer": "Wear whatever is comfortable for you. You’re welcome to wear shorts during treatment, and Sabrina uses draping so you stay covered at all times. Many techniques work best directly on the skin, but treatment can also be done over clothing or over the sheet if you prefer. If you’re coming in with an injury, Sabrina will do an assessment, so wear comfortable clothing you can move in. Depending on your needs, she may also suggest remedial exercises. Please bring water. Before your first appointment, complete your health history in Jane; otherwise it will need to be done during your appointment, which takes time away from treatment. Sabrina keeps the space as scent-free as possible, so please wear little or no scented products."
+        "answer": "Wear whatever is comfortable for you. You’re welcome to wear shorts during treatment, and I use draping so you stay covered at all times. Many techniques work best directly on the skin, but treatment can also be done over clothing or over the sheet if you prefer. If you’re coming in with an injury, I’ll do an assessment, so wear comfortable clothing you can move in. Depending on your needs, I may also suggest remedial exercises. Please bring water. Before your first appointment, complete your health history in Jane; otherwise it will need to be done during your appointment, which takes time away from treatment. I keep the space as scent-free as possible, so please wear little or no scented products."
       },
       "fr": {
         "question": "Comment me préparer à mon rendez-vous?",
-        "answer": "Portez ce qui vous met à l’aise. Vous pouvez porter un short pendant le traitement, et Sabrina utilise des draps pour vous couvrir en tout temps. Plusieurs techniques sont plus efficaces directement sur la peau, mais le traitement peut aussi se faire par-dessus les vêtements ou le drap, si vous le préférez. Si vous consultez pour une blessure, Sabrina fera une évaluation; portez donc des vêtements confortables qui vous permettent de bouger. Selon vos besoins, elle pourrait aussi vous proposer des exercices thérapeutiques. Apportez de l’eau. Avant votre premier rendez-vous, remplissez le formulaire d’antécédents de santé dans Jane; sinon, il faudra le remplir pendant le rendez-vous, ce qui réduira le temps de traitement. Sabrina garde l’espace aussi exempt de parfums que possible; veuillez donc porter peu ou pas de produits parfumés."
+        "answer": "Portez ce qui vous met à l’aise. Vous pouvez porter un short pendant le traitement, et j’utilise des draps pour vous couvrir en tout temps. Plusieurs techniques sont plus efficaces directement sur la peau, mais le traitement peut aussi se faire par-dessus les vêtements ou le drap, si vous le préférez. Si vous venez pour une blessure, je ferai une évaluation; portez donc des vêtements confortables qui vous permettent de bouger. Selon vos besoins, je pourrais aussi vous proposer des exercices thérapeutiques. Apportez de l’eau. Avant votre premier rendez-vous, remplissez le formulaire d’antécédents de santé dans Jane; sinon, il faudra le remplir pendant le rendez-vous, ce qui réduira le temps de traitement. Je garde l’espace aussi exempt de parfums que possible; veuillez donc porter peu ou pas de produits parfumés."
       }
     },
     {
       "id": "treatment-preferences",
       "en": {
         "question": "Can I choose what’s treated or change the pressure?",
-        "answer": "Yes. You’re in control of your treatment. Let Sabrina know which areas you’d like her to focus on or avoid, and speak up at any time if you’d like the pressure changed. You can also ask her to modify or stop treatment at any point."
+        "answer": "Yes. You’re in control of your treatment. Let me know which areas you’d like me to focus on or avoid, and speak up at any time if you’d like the pressure changed. You can also ask me to modify or stop treatment at any point."
       },
       "fr": {
         "question": "Puis-je choisir les zones traitées ou faire modifier la pression?",
-        "answer": "Oui. Vous gardez le contrôle de votre traitement. Indiquez à Sabrina les zones sur lesquelles vous aimeriez qu’elle se concentre ou qu’elle évite, et n’hésitez pas à lui demander en tout temps d’ajuster la pression. Vous pouvez aussi lui demander de modifier ou d’arrêter le traitement à tout moment."
+        "answer": "Oui. Vous gardez le contrôle de votre traitement. Dites-moi sur quelles zones vous aimeriez que je me concentre ou que j’évite, et n’hésitez pas à me demander en tout temps d’ajuster la pression. Vous pouvez aussi me demander de modifier ou d’arrêter le traitement à tout moment."
       }
     },
     {
       "id": "pregnancy",
       "en": {
         "question": "Do you offer pregnancy massage?",
-        "answer": "Yes. Sabrina offers pregnancy massage with you lying on your side, supported by pillows. If you’re pregnant, please let her know through Jane, in your appointment note or your health history form."
+        "answer": "Yes. I offer pregnancy massage with you lying on your side, supported by pillows. If you’re pregnant, please let me know through Jane, in your appointment note or your health history form."
       },
       "fr": {
         "question": "Offrez-vous la massothérapie pendant la grossesse?",
-        "answer": "Oui. Sabrina offre des massages pendant la grossesse, en position couchée sur le côté, avec le soutien d’oreillers. Si vous êtes enceinte, veuillez l’indiquer à Sabrina dans Jane, dans la note de votre rendez-vous ou dans votre formulaire d’antécédents de santé."
+        "answer": "Oui. J’offre des massages pendant la grossesse, en position couchée sur le côté, avec le soutien d’oreillers. Si vous êtes enceinte, veuillez me l’indiquer dans Jane, dans la note de votre rendez-vous ou dans votre formulaire d’antécédents de santé."
       }
     },
     {
       "id": "tmj-treatment",
       "en": {
-        "question": "Does Sabrina offer TMJ treatment?",
-        "answer": "Treatment may include work to the muscles around the jaw and temporomandibular joint (TMJ) when it is appropriate for your needs. Sabrina will explain the proposed approach and obtain your informed consent before treatment."
+        "question": "Do you offer TMJ treatment?",
+        "answer": "Treatment may include work to the muscles around the jaw and temporomandibular joint (TMJ) when it is appropriate for your needs. I’ll explain the proposed approach and obtain your informed consent before treatment. Any work inside the mouth is done with gloves and only with your clear consent."
       },
       "fr": {
-        "question": "Sabrina offre-t-elle des traitements de l’ATM?",
-        "answer": "Le traitement peut inclure un travail des muscles autour de la mâchoire et de l’articulation temporo-mandibulaire (ATM) lorsque cela convient à vos besoins. Sabrina vous expliquera l’approche proposée et obtiendra votre consentement éclairé avant le traitement."
+        "question": "Offrez-vous des traitements de l’ATM?",
+        "answer": "Le traitement peut inclure un travail des muscles autour de la mâchoire et de l’articulation temporo-mandibulaire (ATM) lorsque cela convient à vos besoins. Je vous expliquerai l’approche proposée et j’obtiendrai votre consentement éclairé avant le traitement. Tout travail à l’intérieur de la bouche se fait avec des gants et seulement avec votre consentement explicite."
       }
     },
     {
       "id": "hours",
       "en": {
-        "question": "When can I book with Sabrina?",
-        "answer": "Sabrina is at Gladstone on Mondays and Wednesdays from 8 a.m. to 4 p.m., with Sundays by request. She is at Fourth on Tuesdays from 8 a.m. to 4 p.m. and Thursdays from noon to 8 p.m., with Fridays by request. Jane is the source of truth for live availability."
+        "question": "When can I book with you?",
+        "answer": "I’m at Gladstone on Mondays and Tuesdays from 8 a.m. to 3 p.m., Wednesdays from 10 a.m. to 5 p.m. and Thursdays from noon to 7 p.m. I’m also in some Fridays and Sundays from 9:30 a.m. to 2:30 p.m. Jane shows which Fridays and Sundays I’m in, along with my current open times."
       },
       "fr": {
-        "question": "Quand puis-je prendre rendez-vous avec Sabrina?",
-        "answer": "Sabrina est à Gladstone les lundis et mercredis de 8 h à 16 h, et le dimanche sur demande. Elle est à Fourth les mardis de 8 h à 16 h et les jeudis de midi à 20 h, et le vendredi sur demande. Jane demeure la source officielle pour les disponibilités en temps réel."
+        "question": "Quand puis-je prendre rendez-vous avec vous?",
+        "answer": "Je suis à Gladstone les lundis et mardis de 8 h à 15 h, les mercredis de 10 h à 17 h et les jeudis de midi à 19 h. Je suis aussi là certains vendredis et dimanches, de 9 h 30 à 14 h 30. Jane indique les vendredis et les dimanches où je suis là, ainsi que mes disponibilités à jour."
       }
     },
     {
       "id": "locations-parking",
       "en": {
-        "question": "Where are the locations, and what is the parking situation?",
-        "answer": "Gladstone is at Unit 1, 481 Gladstone Avenue, with free two-hour street parking on Gladstone and nearby side streets. Fourth is at The Movement Co., 101 Fourth Avenue, 2nd Floor; parking in this area can be limited, so allow extra time. Both locations have a waiting area."
+        "question": "Where are you located, and what is the parking situation?",
+        "answer": "I’m at 481 Gladstone Avenue. The entrance is around the back of the building, so please walk around to the back rather than using the front door. Free two-hour street parking is available on Gladstone and nearby side streets, and there is a designated waiting area."
       },
       "fr": {
-        "question": "Où sont les cliniques et quelles sont les options de stationnement?",
-        "answer": "Gladstone se trouve à l’unité 1 du 481, avenue Gladstone. Le stationnement sur rue y est gratuit pendant deux heures sur l’avenue Gladstone et les rues avoisinantes. Fourth se trouve à The Movement Co., au 101, avenue Fourth, 2e étage; le stationnement dans ce secteur peut être limité, alors prévoyez plus de temps. Les deux lieux disposent d’une aire d’attente."
+        "question": "Où êtes-vous située et quelles sont les options de stationnement?",
+        "answer": "Je vous reçois au 481, avenue Gladstone. L’entrée se trouve à l’arrière du bâtiment; veuillez contourner le bâtiment plutôt que d’utiliser la porte avant. Le stationnement sur rue est gratuit pendant deux heures sur l’avenue Gladstone et les rues avoisinantes, et une aire d’attente désignée est à votre disposition."
       }
     },
     {
       "id": "accessibility",
       "en": {
-        "question": "Are the locations accessible?",
-        "answer": "Neither location currently has step-free access. At Gladstone, there are steps up to the porch entrance and no step-free way in. At Fourth, the clinic is on the second floor of The Movement Co. and is reached by stairs only; there is no elevator. Both locations have a washroom available for clients, but neither washroom is accessible. If you have questions about access before booking, email massage@sabrinathermt.com."
+        "question": "Is the location accessible?",
+        "answer": "The entrance is around the back of the building. There are steps up to the back entrance, so unfortunately there isn’t a step-free way in. If you have any questions about access, email me before you book and I’m happy to talk it through. My email is massage@sabrinathermt.com."
       },
       "fr": {
-        "question": "Les lieux sont-ils accessibles?",
-        "answer": "Aucun des deux lieux n’offre actuellement d’accès sans marches. À Gladstone, des marches mènent au porche d’entrée, et il n’y a pas d’entrée sans marches. À Fourth, la clinique se trouve au deuxième étage de The Movement Co. et on y accède uniquement par l’escalier; il n’y a pas d’ascenseur. Les deux lieux ont des toilettes à la disposition des clients, mais elles ne sont pas accessibles. Si vous avez des questions sur l’accès avant de réserver, écrivez à massage@sabrinathermt.com."
+        "question": "Le lieu est-il accessible?",
+        "answer": "L’entrée se trouve à l’arrière du bâtiment. Il y a des marches pour accéder à l’entrée arrière; il n’y a donc malheureusement pas d’accès sans marches. Si vous avez des questions sur l’accès, écrivez-moi avant de réserver et je me ferai un plaisir d’en discuter avec vous. Mon adresse courriel est massage@sabrinathermt.com."
       }
     },
     {
       "id": "booking",
       "en": {
         "question": "How do I book or change an appointment?",
-        "answer": "Use Sabrina’s secure Jane booking site to book or manage a 45-, 60- or 90-minute appointment. 30-minute appointments are available upon request only and cannot be booked online; email massage@sabrinathermt.com to request one. Visit the Services & pricing page for appointment fees. Current policies and live availability are maintained in Jane."
+        "answer": "Use my secure Jane booking site to book or manage a 45-, 60- or 90-minute appointment. Visit the Services and pricing page for appointment fees. Current policies and live availability are maintained in Jane."
       },
       "fr": {
         "question": "Comment puis-je prendre ou modifier un rendez-vous?",
-        "answer": "Utilisez le site de réservation sécurisé Jane de Sabrina pour prendre ou gérer un rendez-vous de 45, 60 ou 90 minutes. Les rendez-vous de 30 minutes sont offerts sur demande seulement et ne peuvent pas être réservés en ligne; écrivez à massage@sabrinathermt.com pour en demander un. Consultez la page Services et tarifs pour connaître les tarifs des rendez-vous. Les politiques à jour et les disponibilités en temps réel sont tenues à jour dans Jane."
+        "answer": "Utilisez mon site de réservation sécurisé Jane pour prendre ou gérer un rendez-vous de 45, 60 ou 90 minutes. Consultez la page Services et tarifs pour connaître les tarifs des rendez-vous. Les politiques à jour et les disponibilités en temps réel sont tenues à jour dans Jane."
       }
     },
     {
       "id": "cancellation",
       "en": {
         "question": "What is the cancellation policy?",
-        "answer": "Please give at least 48 hours’ notice to cancel or reschedule an appointment. Cancellations made with less than 48 hours’ notice and missed appointments are charged the full appointment fee. You can cancel online through Jane. To reschedule, or if you need help rebooking, email massage@sabrinathermt.com. Email is the preferred way to reach Sabrina; please allow 1 to 2 business days for a reply. If you are running late, call or text 613-801-6160."
+        "answer": "Please give at least 48 hours’ notice to cancel or reschedule an appointment. Cancellations made with less than 48 hours’ notice and missed appointments are charged the full appointment fee. You can cancel online through Jane. To reschedule, or if you need help rebooking, email massage@sabrinathermt.com. Email is the best way to reach me; please allow 1 to 2 business days for a reply. If you’re running late, text or call 613-801-6160."
       },
       "fr": {
         "question": "Quelle est la politique d’annulation?",
-        "answer": "Veuillez donner un préavis d’au moins 48 heures pour annuler ou reporter un rendez-vous. Les annulations faites moins de 48 heures à l’avance et les rendez-vous manqués sont facturés au plein tarif du rendez-vous. Vous pouvez annuler en ligne dans Jane. Pour reporter un rendez-vous ou obtenir de l’aide pour en prendre un nouveau, écrivez à massage@sabrinathermt.com. Le courriel est le moyen privilégié pour joindre Sabrina; prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard, appelez ou envoyez un texto au 613-801-6160."
+        "answer": "Veuillez donner un préavis d’au moins 48 heures pour annuler ou reporter un rendez-vous. Les annulations faites moins de 48 heures à l’avance et les rendez-vous manqués sont facturés au plein tarif du rendez-vous. Vous pouvez annuler en ligne dans Jane. Pour reporter un rendez-vous ou obtenir de l’aide pour en prendre un nouveau, écrivez à massage@sabrinathermt.com. Le courriel est le meilleur moyen de me joindre; prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard, envoyez-moi un texto ou appelez-moi au 613-801-6160."
       }
     },
     {
       "id": "payment",
       "en": {
         "question": "What payment methods do you accept?",
-        "answer": "In person, Sabrina accepts cash, debit and credit cards (except American Express). Online through Jane, you can pay by credit card, including American Express; debit and cash aren’t available online. American Express is accepted only through Jane, so add the card to your Jane profile to use it."
+        "answer": "In person, I accept cash, debit and credit cards (except American Express). Online through Jane, you can pay by credit card, including American Express; debit and cash aren’t available online. American Express is accepted only through Jane, so add the card to your Jane profile to use it."
       },
       "fr": {
         "question": "Quels modes de paiement acceptez-vous?",
-        "answer": "En personne, Sabrina accepte l’argent comptant, la carte de débit et les cartes de crédit (sauf American Express). En ligne, dans Jane, vous pouvez payer par carte de crédit, y compris American Express; le débit et l’argent comptant ne sont pas acceptés en ligne. American Express est acceptée uniquement dans Jane : ajoutez la carte à votre profil Jane pour l’utiliser."
+        "answer": "En personne, j’accepte l’argent comptant, la carte de débit et les cartes de crédit (sauf American Express). En ligne, dans Jane, vous pouvez payer par carte de crédit, y compris American Express; le débit et l’argent comptant ne sont pas acceptés en ligne. American Express est acceptée uniquement dans Jane : ajoutez la carte à votre profil Jane pour l’utiliser."
       }
     },
     {
       "id": "gift-cards",
       "en": {
         "question": "Do you offer gift cards or gift certificates?",
-        "answer": "Yes. You can buy a gift card online on Jane’s gift card page, where amounts match Sabrina’s appointment fees (you’ll need to sign in or create a Jane account). For a different amount, up to $500, email massage@sabrinathermt.com or ask in person."
+        "answer": "Yes. You can buy a gift card online on Jane’s gift card page, where amounts match my appointment fees (you’ll need to sign in or create a Jane account). For a different amount, up to $500, email massage@sabrinathermt.com or ask in person."
       },
       "fr": {
         "question": "Offrez-vous des cartes-cadeaux ou des chèques-cadeaux?",
-        "answer": "Oui. Vous pouvez acheter une carte-cadeau en ligne sur la page des cartes-cadeaux de Jane, où les montants correspondent aux tarifs des rendez-vous de Sabrina (vous devrez vous connecter ou créer un compte Jane). Pour un autre montant, jusqu’à 500 $, écrivez à massage@sabrinathermt.com ou informez-vous en personne."
+        "answer": "Oui. Vous pouvez acheter une carte-cadeau en ligne sur la page des cartes-cadeaux de Jane, où les montants correspondent aux tarifs de mes rendez-vous (vous devrez vous connecter ou créer un compte Jane). Pour un autre montant, jusqu’à 500 $, écrivez à massage@sabrinathermt.com ou informez-vous en personne."
       }
     },
     {
       "id": "insurance",
       "en": {
         "question": "Do you provide insurance receipts or direct billing?",
-        "answer": "Sabrina does not direct bill insurance. Jane automatically emails you a receipt that you can submit to your insurance provider, and a printed receipt is available on request. Massage therapy coverage varies by plan, so please check with your insurance provider about your coverage and whether a doctor’s referral is required."
+        "answer": "I don’t direct bill insurance. Jane automatically emails you a receipt that you can submit to your insurance provider, and a printed receipt is available on request. Massage therapy coverage varies by plan, so please check with your insurance provider about your coverage and whether a doctor’s referral is required."
       },
       "fr": {
         "question": "Offrez-vous des reçus d’assurance ou la facturation directe?",
-        "answer": "Sabrina n’offre pas la facturation directe aux assureurs. Jane vous envoie automatiquement un reçu par courriel, que vous pouvez soumettre à votre assureur, et un reçu imprimé est offert sur demande. La couverture en massothérapie varie selon les régimes; vérifiez auprès de votre assureur ce que votre régime couvre et si une recommandation d’un médecin est exigée."
+        "answer": "Je ne fais pas de facturation directe aux assureurs. Jane vous envoie automatiquement un reçu par courriel, que vous pouvez soumettre à votre assureur, et un reçu imprimé est offert sur demande. La couverture en massothérapie varie selon les régimes; vérifiez auprès de votre assureur ce que votre régime couvre et si une recommandation d’un médecin est exigée."
       }
     },
     {
       "id": "contact",
       "en": {
-        "question": "How can I contact Sabrina?",
-        "answer": "Email is the preferred way to reach Sabrina, including for booking questions, rescheduling and appointment requests: massage@sabrinathermt.com. Please allow 1 to 2 business days for a reply. If you are running late for an appointment, call or text 613-801-6160. Please do not include personal health information in email, text messages or voicemail. Use Jane to book, cancel or manage standard appointments and to enter health-history information."
+        "question": "How can I contact you?",
+        "answer": "Email is the best way to reach me, including for booking questions, rescheduling and appointment requests: massage@sabrinathermt.com. Please allow 1 to 2 business days for a reply. If you’re running late for an appointment, text or call 613-801-6160. Please do not include personal health information in email, text messages or voicemail. Use Jane to book, cancel or manage standard appointments and to enter health-history information."
       },
       "fr": {
-        "question": "Comment puis-je communiquer avec Sabrina?",
-        "answer": "Le courriel est le moyen privilégié pour joindre Sabrina, notamment pour les questions de réservation, les reports et les demandes de rendez-vous : massage@sabrinathermt.com. Prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, appelez ou envoyez un texto au 613-801-6160. N’incluez aucun renseignement personnel sur la santé dans un courriel, un texto ou un message vocal. Utilisez Jane pour prendre, annuler ou gérer les rendez-vous réguliers et transmettre vos antécédents de santé."
+        "question": "Comment puis-je communiquer avec vous?",
+        "answer": "Le courriel est le meilleur moyen de me joindre, notamment pour les questions de réservation, les reports et les demandes de rendez-vous : massage@sabrinathermt.com. Prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, envoyez-moi un texto ou appelez-moi au 613-801-6160. N’incluez aucun renseignement personnel sur la santé dans un courriel, un texto ou un message vocal. Utilisez Jane pour prendre, annuler ou gérer les rendez-vous réguliers et transmettre vos antécédents de santé."
       }
     }
   ]

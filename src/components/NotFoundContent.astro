@@ -1,0 +1,156 @@
+---
+// The 404 page's content in one language first and the other below it. The English version is
+// the page; the French version is swapped in before display for addresses under /fr/ (see
+// BaseLayout).
+import BookingCta from './BookingCta.astro';
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    lang: 'en-CA',
+    title: 'I couldn’t find that page',
+    lede: 'The page may have moved. These links can help you find your way.',
+    linksHeading: 'Helpful links',
+    links: [
+      ['/', 'Home'],
+      ['/services/', 'Services and pricing'],
+      ['/locations/centretown-gladstone/', 'Location'],
+      ['/faq/', 'FAQ'],
+      ['/contact/', 'Contact'],
+    ],
+    caption: 'My cat isn’t sure where that page went either.',
+  },
+  fr: {
+    lang: 'fr-CA',
+    title: 'Page introuvable',
+    lede: 'Cette page a peut-être été déplacée. Ces liens peuvent vous aider.',
+    linksHeading: 'Liens utiles',
+    links: [
+      ['/fr/', 'Accueil'],
+      ['/fr/services/', 'Services et tarifs'],
+      ['/fr/lieux/centre-ville-gladstone/', 'Lieu'],
+      ['/fr/faq/', 'FAQ'],
+      ['/fr/contact/', 'Me joindre'],
+    ],
+    caption: 'Mon chat ne sait pas non plus où est passée cette page.',
+  },
+};
+const first = copy[locale];
+const second = copy[locale === 'en' ? 'fr' : 'en'];
+---
+
+<header class="intro">
+  <div class="shell content-narrow">
+    <h1>{first.title}</h1>
+    <p class="lede">{first.lede}</p>
+    <div class="actions"><BookingCta locale={locale} /></div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="shell content-narrow prose not-found">
+    <div>
+      <h2>{first.linksHeading}</h2>
+      <ul>
+        {
+          first.links.map(([href, label]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div lang={second.lang}>
+      <h2>{second.title}</h2>
+      <p>{second.lede}</p>
+      <ul>
+        {
+          second.links.map(([href, label]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <figure class="cat-treat cat-treat-circle not-found-cat">
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/cats/cat-harness-160.avif 160w, /assets/cats/cat-harness-320.avif 320w"
+          sizes="(max-width: 30em) 7rem, 8rem"
+        />
+        <img
+          src="/assets/cats/cat-harness-160.webp"
+          srcset="/assets/cats/cat-harness-160.webp 160w, /assets/cats/cat-harness-320.webp 320w"
+          sizes="(max-width: 30em) 7rem, 8rem"
+          width="160"
+          height="160"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>
+        {first.caption}
+        <span lang={second.lang}>{second.caption}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* The two languages side by side on wider screens, each centred. */
+  .not-found {
+    display: grid;
+    gap: 2rem;
+    max-width: 52rem;
+    margin: auto;
+    text-align: center;
+  }
+
+  @media (min-width: 40em) {
+    .not-found {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .not-found ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The cat sits centred under both columns. */
+  .not-found-cat {
+    grid-column: 1 / -1;
+    margin: auto;
+  }
+
+  .not-found-cat img {
+    max-width: min(100%, 22rem);
+    height: auto;
+    margin: 0 auto 1rem;
+    border-radius: var(--r-soft);
+  }
+
+  .not-found-cat span {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  /* Short labels such as "Lieu" still get a 44px square target. */
+  .not-found li a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.25rem;
+  }
+</style>

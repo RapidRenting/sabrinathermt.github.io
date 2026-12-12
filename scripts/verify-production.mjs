@@ -23,12 +23,10 @@ const routePairs = [
   ['/contact/', '/fr/contact/'],
   ['/privacy/', '/fr/confidentialite/'],
   ['/locations/centretown-gladstone/', '/fr/lieux/centre-ville-gladstone/'],
-  ['/locations/glebe-fourth/', '/fr/lieux/glebe-fourth/'],
 ];
 const bookingUrls = [
   'https://sabrinathermt.janeapp.com/',
   'https://sabrinathermt.janeapp.com/locations/centretown-481-gladstone-ave/book',
-  'https://sabrinathermt.janeapp.com/locations/glebe-101-fourth-avenue/book',
   'https://sabrinathermt.janeapp.com/online_gift_cards/new',
 ];
 

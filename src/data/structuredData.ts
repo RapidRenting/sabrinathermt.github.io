@@ -5,18 +5,20 @@ type Location = (typeof locations)[number];
 
 const businessId = `${site.origin}/#business`;
 const personId = `${site.origin}/#sabrina-mcmorran`;
+const defaultImage = '/assets/sabrinathermt-social.png';
 
 function absolute(path: string) {
   return new URL(path, site.origin).href;
 }
 
 function postalAddress(location: Location) {
+  const { unit, street, city, province } = location.addressParts.en;
   return {
     '@type': 'PostalAddress',
-    streetAddress: location.address.split(', Ottawa')[0],
-    addressLocality: 'Ottawa',
-    addressRegion: 'ON',
-    postalCode: location.address.slice(-7),
+    streetAddress: `${unit}, ${street}`,
+    addressLocality: city,
+    addressRegion: province,
+    postalCode: location.addressParts.postalCode,
     addressCountry: 'CA',
   };
 }
@@ -59,9 +61,9 @@ function locationBusiness(location: Location, locale: Locale) {
   return {
     '@type': ['LocalBusiness', 'HealthAndBeautyBusiness'],
     '@id': `${absolute(location.path.en)}#business`,
-    name: `${site.name} — ${location.name[locale]}`,
+    name: `${site.name}, ${location.name[locale]}`,
     url: absolute(location.path[locale]),
-    image: absolute(location.image.src),
+    image: absolute(location.image?.src ?? defaultImage),
     email: site.email,
     telephone: site.phoneE164,
     address: postalAddress(location),
@@ -118,7 +120,7 @@ export function contactStructuredData(locale: Locale) {
         '@type': 'ContactPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: locale === 'en' ? 'Contact Sabrina The RMT' : 'Joindre Sabrina The RMT',
+        name: locale === 'en' ? 'Contact SabrinatheRMT' : 'Joindre SabrinatheRMT',
         inLanguage: locale === 'en' ? 'en-CA' : 'fr-CA',
         isPartOf: { '@id': `${site.origin}/#website` },
         about: { '@id': businessId },

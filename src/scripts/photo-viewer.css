@@ -1,0 +1,202 @@
+/* The photo viewer. Loaded with its script on first use, never at first paint. */
+.pv {
+  /* The room the photo may fill; JavaScript sizes it within this and never past the file. */
+  --pv-w: calc(100vw - 2rem);
+  --pv-b: 5.5rem;
+  --pv-h: calc(100vh - 4rem - var(--pv-b));
+  /* Button size: grows with the text, but never past about an eighth of a narrow screen or of a
+     short one (44px at the least), so a phone with large text, upright or on its side, keeps the
+     controls clear of the photo. */
+  --pv-s: min(3rem, max(44px, min(13vw, 12vh)));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--cream);
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+/* Custom properties are not checked when parsed, so the dynamic viewport unit goes behind a test. */
+@supports (height: 100dvh) {
+  .pv {
+    --pv-h: calc(100dvh - 4rem - var(--pv-b));
+  }
+}
+
+.pv::backdrop {
+  background: rgb(46 38 50 / 0.9);
+}
+
+.pv-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4rem 1rem var(--pv-b);
+}
+
+.pv-img {
+  max-width: none;
+  height: auto;
+  border-radius: var(--r-soft);
+  transform-origin: 50% 50%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* A photo with no copy to show yet (not loaded by the page, or a round crop of a whole photo): an
+   empty drawing in a calm lilac box of the photo's shape until its file arrives. */
+.pv-img[src^='data:'] {
+  background: var(--tint);
+}
+
+.pv-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--pv-s);
+  height: var(--pv-s);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--purple);
+  background: var(--cream);
+  cursor: pointer;
+}
+
+.pv-btn:hover {
+  background: var(--lilac);
+}
+
+.pv-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pv-btn svg {
+  width: max(24px, var(--pv-s) / 2);
+  height: max(24px, var(--pv-s) / 2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pv :focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.pv-close {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+/* Centred; with very large text on a narrow screen it wraps onto two rows rather than run off the
+   edges. The radius is a pill on one row and a soft corner on two. */
+.pv-bar {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  max-width: calc(100% - 1rem);
+  margin-inline: auto;
+  /* In px, so large text does not thicken the bar over the photo. */
+  padding: 6px;
+  border-radius: 1.875rem;
+  /* Dark enough on its own that the count stays legible over a photo (landscape phones). */
+  background: rgb(46 38 50 / 0.85);
+}
+
+.pv-count {
+  min-width: 3.5rem;
+  margin: 0;
+  font: 600 1rem/1 var(--body);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pv [hidden] {
+  display: none;
+}
+
+.pv-sep {
+  width: 1px;
+  height: 28px;
+  margin-inline: 0.25rem;
+  background: rgb(255 246 234 / 0.35);
+}
+
+@media (max-width: 30em) {
+  .pv {
+    --pv-s: min(2.75rem, max(44px, min(13vw, 12vh)));
+  }
+
+  .pv-bar {
+    gap: 0.25rem;
+  }
+}
+
+/* Narrow with large text (at 16px this starts below 288px): the bar keeps to one row where it can
+   and never covers most of the photo. The count still scales with the text. Room for a second row
+   under the photo if it wraps. */
+@media (max-width: 18em) {
+  .pv {
+    --pv-b: calc(112px + 1.5rem);
+  }
+
+  .pv-bar {
+    gap: 4px;
+    border-radius: 28px;
+  }
+
+  .pv-count {
+    min-width: 0;
+  }
+
+  .pv-sep {
+    display: none;
+  }
+}
+
+/* Landscape phones: the photo uses the height; the bar sits over its lower edge. */
+@media (max-height: 30em) and (orientation: landscape) {
+  .pv {
+    --pv-w: calc(100vw - 8rem);
+    --pv-h: calc(100vh - 1rem);
+  }
+
+  .pv-stage {
+    padding: 0.5rem 4rem;
+  }
+
+  .pv-bar {
+    bottom: 0.5rem;
+  }
+}
+
+@media (max-height: 30em) and (orientation: landscape) {
+  @supports (height: 100dvh) {
+    .pv {
+      --pv-h: calc(100dvh - 1rem);
+    }
+  }
+}

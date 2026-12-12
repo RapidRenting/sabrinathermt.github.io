@@ -9,9 +9,14 @@ export default defineConfig({
   site: origin,
   output: 'static',
   trailingSlash: 'always',
+  // The Fourth Avenue / Glebe location is closed. Its old URLs are indexed, so send them to Gladstone.
+  redirects: {
+    '/locations/glebe-fourth/': '/locations/centretown-gladstone/',
+    '/fr/lieux/glebe-fourth/': '/fr/lieux/centre-ville-gladstone/',
+  },
   build: {
-    // The stylesheet is small; inlining it removes a render-blocking request.
-    inlineStylesheets: 'always',
+    // Keep the shared site styles cacheable across both languages and all routes.
+    inlineStylesheets: 'auto',
   },
   integrations: [
     sitemap({

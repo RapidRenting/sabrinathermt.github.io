@@ -1,0 +1,142 @@
+---
+import AboutOffTime from './AboutOffTime.astro';
+import BookingCta from './BookingCta.astro';
+import { site, contact, type Locale } from '../data/site';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+
+<div class="profile">
+  <div class="scenery" aria-hidden="true">
+    <svg class="bank-a" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+      ><use href="/assets/river/river.svg#point"></use></svg
+    ><svg class="bank-b" viewBox="0 0 400 300" aria-hidden="true" fill="none"
+      ><use href="/assets/river/river.svg#migration"></use></svg
+    >
+  </div>
+  <div class="portrait">
+    <a
+      class="photo face"
+      href="/assets/sabrina-headshot-hq.webp"
+      aria-label={en
+        ? 'View larger photo. Portrait of Sabrina McMorran'
+        : 'Agrandir la photo. Portrait de Sabrina McMorran'}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcset="/assets/sabrina-headshot-480.avif 480w, /assets/sabrina-headshot-720.avif 720w, /assets/sabrina-headshot.avif 960w"
+          sizes="(max-width: 36em) min(39vw, 9rem), clamp(9rem, 18vw, 13rem)"
+        />
+        <img
+          data-hq="sabrina-headshot-hq 2000x2000"
+          src="/assets/sabrina-headshot-480.webp"
+          srcset="/assets/sabrina-headshot-480.webp 480w, /assets/sabrina-headshot-720.webp 720w, /assets/sabrina-headshot.webp 960w"
+          sizes="(max-width: 36em) min(39vw, 9rem), clamp(9rem, 18vw, 13rem)"
+          width="480"
+          height="480"
+          alt={en ? 'Portrait of Sabrina McMorran' : 'Portrait de Sabrina McMorran'}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </a>
+  </div>
+  <header class="intro personal">
+    <h1>{en ? 'Hi, I’m Sabrina.' : 'Bonjour, je suis Sabrina.'}</h1><svg
+      class="title-wave draw"
+      viewBox="0 0 320 54"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M3 36C50 5 94 59 142 39C156 33 169 12 164 6C157 -3 142 13 156 21C180 35 168 52 159 49C149 45 157 32 177 23C227 0 252 46 317 16"
+      ></path></svg
+    ><p class="lede"><slot name="intro" /></p><div class="actions">
+      <BookingCta locale={locale} />
+    </div>
+  </header>
+</div>
+<div class="story prose"><slot /></div>
+<AboutOffTime locale={locale} />
+<section class="block training">
+  <h2>{en ? 'Education and training' : 'Études et formation'}</h2>
+  {
+    en ? (
+      <ul>
+        <li>Massage Therapy, Algonquin College</li>
+        <li>Registered with the College of Massage Therapists of Ontario</li>
+        <li>Functional Range Conditioning (FRC) courses</li>
+        <li>
+          Breathing and movement course (expansion/
+          <wbr />
+          compression model)
+        </li>
+        <li>Jaw (TMJ) course, including gloved massage inside the mouth</li>
+      </ul>
+    ) : (
+      <ul>
+        <li>Massothérapie, Collège Algonquin</li>
+        <li>Inscrite auprès de l’Ordre des massothérapeutes de l’Ontario</li>
+        <li>Cours de Functional Range Conditioning (FRC)</li>
+        <li>Cours sur la respiration et le mouvement (modèle d’expansion et de compression)</li>
+        <li>
+          Cours sur la mâchoire (ATM), y compris le massage à l’intérieur de la bouche, avec des
+          gants
+        </li>
+      </ul>
+    )
+  }
+  <p>
+    <a rel="external" href={site.registerUrl}
+      >{
+        en
+          ? 'Verify my registration in the CMTO Public Register'
+          : 'Vérifier mon inscription au registre public de l’Ordre'
+      }<span aria-hidden="true">&nbsp;↗</span><span class="sr"
+        >{en ? ' (opens the CMTO register)' : ' (ouvre le registre de l’Ordre)'}</span
+      ></a
+    >
+  </p>
+</section>
+<div class="block questions">
+  {
+    en ? (
+      <p>
+        <strong>Questions before booking?</strong> Email{' '}
+        <a href={'mailto:' + site.email}>{site.email}</a> for general questions. For same-day
+        matters, text or call <a href={site.phoneHref}>{site.phone}</a>. Please don’t include
+        personal health information in emails, text messages or voicemail.
+      </p>
+    ) : (
+      <p>
+        <strong>Des questions avant de réserver?</strong> Écrivez à{' '}
+        <a href={'mailto:' + site.email}>{site.email}</a> pour toute question générale. Pour les
+        questions du jour même, textez ou appelez au <a href={site.phoneHref}>{site.phone}</a>.{' '}
+        {contact.fr.privacy}
+      </p>
+    )
+  }
+  <div class="close-page">
+    <svg
+      class="signature draw"
+      viewBox="4 0 84 106"
+      fill="none"
+      stroke="currentColor"
+      stroke-linecap="round"
+      aria-hidden="true"
+      ><path
+        pathLength="1"
+        d="M10 82 C25 75 37 62 45 47 C52 34 57 20 52 12 C48 5 37 4 30 10 C23 17 25 28 33 35 C40 42 50 46 57 56 C65 68 66 82 59 92 C52 102 40 103 34 95 C28 86 33 75 44 67 C56 58 69 49 82 35"
+      ></path></svg
+    ><div class="actions">
+      <BookingCta locale={locale} />
+      <a class="button secondary" href={en ? '/faq/' : '/fr/faq/'}
+        >{en ? 'Read frequently asked questions' : 'Lire la foire aux questions'}</a
+      >
+    </div>
+  </div>
+</div>

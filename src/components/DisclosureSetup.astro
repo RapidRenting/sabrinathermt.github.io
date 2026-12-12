@@ -1,0 +1,10 @@
+<!-- Render all answers open for print and readers without JavaScript. Run at the end of
+     the group, before paint, so the rest of the page doesn't jump on load. -->
+<script is:inline>
+  {
+    const group = document.currentScript.parentElement;
+    for (const answer of group.querySelectorAll('details'))
+      answer.open = location.hash === '#' + answer.id;
+    group.classList.add('interactive');
+  }
+</script>

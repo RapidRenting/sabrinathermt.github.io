@@ -1,0 +1,146 @@
+---
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  en: {
+    heading: 'When I’m not massaging',
+    lede: 'Honestly, I’m a bit of a homebody.',
+    catsAlt: 'My two cats, a black-and-white cat and a brown tabby, lying by the fireplace',
+    cyclingAlt: 'Sabrina standing with her road bike',
+    crochetAlt:
+      'Sabrina crocheting on a bed with pale yellow yarn, finished yellow granny squares laid out in front of her',
+    family: [
+      'Family time.',
+      'Most of my free time goes to my partner, his daughter, and our two cats, Eddie and Jose.',
+    ],
+    crochet: [
+      'Crochet.',
+      'My artsy, crafty side, and my favourite way to unwind (for now, anyway!).',
+    ],
+    dabbler: [
+      'Dancer turned dabbler.',
+      'Since my dance days, I’ve tried rowing, gone surfing, and done a sprint triathlon. I like being a beginner again, even when I spend half the time figuring out what I’m supposed to be doing.',
+    ],
+  },
+  fr: {
+    heading: 'Quand je ne masse pas',
+    lede: 'Honnêtement, je suis plutôt casanière.',
+    catsAlt: 'Mes deux chats, un noir et blanc et un tigré brun, couchés devant un foyer',
+    cyclingAlt: 'Sabrina debout avec son vélo de route',
+    crochetAlt:
+      'Sabrina qui fait du crochet assise sur un lit avec une laine jaune pâle, des carrés grand-mère jaunes terminés étalés devant elle',
+    family: [
+      'Du temps en famille.',
+      'La plupart de mon temps libre, je le passe avec mon conjoint, sa fille et nos deux chats, Eddie et Jose.',
+    ],
+    crochet: [
+      'Le crochet.',
+      'Mon côté artistique et manuel, et ma façon préférée de décompresser (pour l’instant, en tout cas!).',
+    ],
+    dabbler: [
+      'Danseuse devenue touche-à-tout.',
+      'Depuis mes années de danse, j’ai essayé l’aviron, fait du surf et participé à un triathlon sprint. J’aime redevenir débutante, même quand je passe la moitié du temps à essayer de comprendre ce que je suis censée faire.',
+    ],
+  },
+}[locale];
+---
+
+<section class="block off-time">
+  <h2>{copy.heading}</h2>
+  <p class="lede">{copy.lede}</p>
+  <div class="columns">
+    <article>
+      <a
+        class="photo bubble"
+        href="/assets/cats/cat-fireplace-4x3-800.webp"
+        aria-label={(locale === 'en' ? 'View larger photo. ' : 'Agrandir la photo. ') +
+          copy.catsAlt}
+      >
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/assets/cats/cat-fireplace-round-240.avif 240w, /assets/cats/cat-fireplace-round-360.avif 360w"
+            sizes="9rem"
+          />
+          <img
+            data-full="cat-fireplace-4x3-800 800x600"
+            src="/assets/cats/cat-fireplace-round-240.webp"
+            srcset="/assets/cats/cat-fireplace-round-240.webp 240w, /assets/cats/cat-fireplace-round-360.webp 360w"
+            sizes="9rem"
+            width="240"
+            height="240"
+            alt={copy.catsAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <h3>{copy.family[0]}</h3>
+      <p>{copy.family[1]}</p>
+    </article>
+    <article>
+      <a
+        class="photo bubble"
+        href="/assets/sabrina-crochet-hq.webp"
+        aria-label={(locale === 'en' ? 'View larger photo. ' : 'Agrandir la photo. ') +
+          copy.crochetAlt}
+      >
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/assets/sabrina-crochet-round-240.avif 240w, /assets/sabrina-crochet-round-360.avif 360w"
+            sizes="9rem"
+          />
+          <img
+            data-full="sabrina-crochet-720 720x960"
+            data-hq="sabrina-crochet-hq 1086x1448"
+            src="/assets/sabrina-crochet-round-240.webp"
+            srcset="/assets/sabrina-crochet-round-240.webp 240w, /assets/sabrina-crochet-round-360.webp 360w"
+            sizes="9rem"
+            width="240"
+            height="240"
+            alt={copy.crochetAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <h3>{copy.crochet[0]}</h3>
+      <p>{copy.crochet[1]}</p>
+    </article>
+    <article>
+      <a
+        class="photo bubble"
+        href="/assets/sabrina-cycling-hq.webp"
+        aria-label={(locale === 'en' ? 'View larger photo. ' : 'Agrandir la photo. ') +
+          copy.cyclingAlt}
+      >
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/assets/sabrina-cycling-240.avif 240w, /assets/sabrina-cycling-360.avif 360w, /assets/sabrina-cycling-480.avif 480w"
+            sizes="9rem"
+          />
+          <img
+            data-hq="sabrina-cycling-hq 1276x1276"
+            src="/assets/sabrina-cycling-240.webp"
+            srcset="/assets/sabrina-cycling-240.webp 240w, /assets/sabrina-cycling-360.webp 360w, /assets/sabrina-cycling-480.webp 480w"
+            sizes="9rem"
+            width="240"
+            height="240"
+            alt={copy.cyclingAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <h3>{copy.dabbler[0]}</h3>
+      <p>{copy.dabbler[1]}</p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+// Native links still open the full image without scripting. The viewer and styles load on
+// first activation. The route plan stays separate from the gallery of photos.
+---
+
+<script>
+  const photos = [...document.querySelectorAll<HTMLImageElement>('main a.photo img')];
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    'main a.photo, main a[data-viewer-map]',
+  )) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', async (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      try {
+        const viewer = await import('../scripts/photo-viewer');
+        if (link.dataset.viewerMap) {
+          const [width, height] = link.dataset.viewerMap.split('x').map(Number);
+          const plan = new Image(width, height);
+          plan.alt = link.dataset.alt ?? '';
+          plan.src = link.href;
+          viewer.open([plan], plan, link);
+        } else {
+          viewer.open(photos, link.querySelector('img')!, link);
+        }
+      } catch {
+        location.href = link.href;
+      }
+    });
+  }
+</script>
