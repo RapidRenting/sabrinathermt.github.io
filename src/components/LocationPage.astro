@@ -83,6 +83,7 @@ const route = location.routeMap!;
           </p>
         )
       }
+      <p class="parking">{location.notes[locale]}</p>
     </header>
   </div>
   <div class="way">
@@ -239,7 +240,6 @@ const route = location.routeMap!;
     <div class="visit-body">
       <Schedule locale={locale} showBooking />
       <div class="visit-notes">
-        <p>{location.notes[locale]}</p>
         <p>
           <strong>{words.emailPreferred}{en ? ':' : ' :'}</strong>
           <a href={'mailto:' + site.email}>{site.email}</a><br /><strong
