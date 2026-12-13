@@ -177,6 +177,17 @@
       }
     },
     {
+      "id": "quebec-insurance",
+      "en": {
+        "question": "I live in Quebec. Will my insurance cover a massage in Ottawa?",
+        "answer": "I welcome clients from Quebec at my Ottawa office. Reimbursement depends on your plan. Before you book, ask your insurer if your plan covers massage therapy in Ontario."
+      },
+      "fr": {
+        "question": "J’habite au Québec. Mon assurance couvre-t-elle un massage à Ottawa?",
+        "answer": "Si vous habitez au Québec, je peux vous recevoir à mon cabinet d’Ottawa. Le remboursement dépend de votre régime. Avant de prendre rendez-vous, demandez à votre assureur si la massothérapie en Ontario est couverte."
+      }
+    },
+    {
       "id": "contact",
       "en": {
         "question": "How can I contact you?",
