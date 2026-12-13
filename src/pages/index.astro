@@ -166,7 +166,7 @@ const locale = 'en';
               d="M17 6.5c-1-1.2-2.7-2-5-2-6.5 0-7.8 6.4-.2 7.4 7.8 1 6.6 7.6-.2 7.6-2.2 0-4-.7-5-2.4M12 1.5v21"
             ></path></svg
           ></span
-        ><h2>Fees</h2><p>
+        ><h2 id="fees" data-alternate-id="tarifs">Fees</h2><p>
           <strong
             >{appointments[0].minutes}, {appointments[1].minutes} or {appointments[2].minutes} minutes</strong
           ><br />{formatFee(appointments[0].fee, locale)} to {
@@ -187,7 +187,7 @@ const locale = 'en';
     >
     <div class="notes prose">
       <div class="answers">
-        <details open id="clothing">
+        <details open id="clothing" data-alternate-id="vetements">
           <summary>How much clothing do I need to take off?</summary>
           <p>
             Only what you’re comfortable with. Lots of people keep their underwear on, and you’re
@@ -196,7 +196,7 @@ const locale = 'en';
             and a t&#8209;shirt, I can work over&nbsp;clothing.
           </p>
         </details>
-        <details open id="speaking-up">
+        <details open id="speaking-up" data-alternate-id="malaise">
           <summary>Is it rude to tell you something doesn’t feel good?</summary>
           <p>
             Not at all. I want to know. “That’s a bit much” or “can you go lighter there?” is all
@@ -204,14 +204,14 @@ const locale = 'en';
             with you as we go. You can ask me to stop at any point.
           </p>
         </details>
-        <details open id="shaving">
+        <details open id="shaving" data-alternate-id="rasage">
           <summary>What if I haven’t shaved?</summary>
           <p>
             I promise I don’t notice or care. Body hair, dry skin, scars, cold feet: none of it
             changes your massage. If there’s a spot you’d rather I skip, just tell&nbsp;me.
           </p>
         </details>
-        <details open id="noises">
+        <details open id="noises" data-alternate-id="bruits">
           <summary>What if I make noises or fall asleep?</summary>
           <p>
             A sigh, a growling stomach, even a little snoring all happen, usually because your body
@@ -221,7 +221,7 @@ const locale = 'en';
         </details>
       </div>
       <div lang="fr">
-        <h3>En français.</h3>{' '}
+        <h3><a href="/fr/" hreflang="fr">En français.</a></h3>{' '}
         <p>Je peux aussi vous traiter en&nbsp;français.</p>
       </div>
       <DisclosureSetup />

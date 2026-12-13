@@ -31,7 +31,17 @@ const language = en ? 'Français' : 'English';
     <div class="identity"><Brand locale={locale} /></div>
     <div class="mast-actions">
       <BookingCta locale={locale} concise />
-      <a class="language-switch" href={alternatePath} lang={other} hreflang={other}>{language}</a>
+      <a
+        class="language-switch"
+        href={alternatePath}
+        lang={other}
+        hreflang={other}
+        aria-label={language}
+      >
+        <span>{language}</span><span class="language-short" aria-hidden="true"
+          >{en ? 'FR' : 'EN'}</span
+        >
+      </a>
     </div>
     <button
       type="button"

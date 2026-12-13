@@ -167,7 +167,7 @@ const locale = 'fr';
               d="M17 6.5c-1-1.2-2.7-2-5-2-6.5 0-7.8 6.4-.2 7.4 7.8 1 6.6 7.6-.2 7.6-2.2 0-4-.7-5-2.4M12 1.5v21"
             ></path></svg
           ></span
-        ><h2 id="tarifs">Tarifs</h2><p>
+        ><h2 id="tarifs" data-alternate-id="fees">Tarifs</h2><p>
           <strong
             >{appointments[0].minutes}, {appointments[1].minutes} ou {appointments[2].minutes} minutes</strong
           ><br />De {formatFee(appointments[0].fee, locale)} à {
@@ -190,7 +190,7 @@ const locale = 'fr';
     >
     <div class="notes prose">
       <div class="answers">
-        <details open id="vetements">
+        <details open id="vetements" data-alternate-id="clothing">
           <summary>Combien de vêtements dois-je enlever?</summary>
           <p>
             Seulement ce que vous êtes à l’aise d’enlever. Bien des gens gardent leurs
@@ -200,7 +200,7 @@ const locale = 'fr';
             t&#8209;shirt, je peux travailler par-dessus les&nbsp;vêtements.
           </p>
         </details>
-        <details open id="malaise">
+        <details open id="malaise" data-alternate-id="speaking-up">
           <summary>Est-ce impoli de vous dire que quelque chose n’est pas agréable?</summary>
           <p>
             Pas du tout. Je veux le savoir. Un simple « c’est un peu trop » ou « pouvez-vous y aller
@@ -209,7 +209,7 @@ const locale = 'fr';
             d’arrêter à tout moment.
           </p>
         </details>
-        <details open id="rasage">
+        <details open id="rasage" data-alternate-id="shaving">
           <summary>Et si je ne me suis pas rasé ou rasée?</summary>
           <p>
             Je vous promets que je ne le remarque pas et que ça ne me dérange pas. Poils, peau
@@ -217,7 +217,7 @@ const locale = 'fr';
             zone que vous préférez que j’évite, dites-le-moi, tout&nbsp;simplement.
           </p>
         </details>
-        <details open id="bruits">
+        <details open id="bruits" data-alternate-id="noises">
           <summary>Et si je fais des bruits ou que je m’endors?</summary>
           <p>
             Un soupir, un ventre qui gargouille, même un petit ronflement : tout ça arrive,
@@ -227,7 +227,7 @@ const locale = 'fr';
         </details>
       </div>
       <div lang="en">
-        <h3>In English.</h3>{' '}
+        <h3><a href="/" hreflang="en">In English.</a></h3>{' '}
         <p>I can also treat you in&nbsp;English.</p>
       </div>
       <DisclosureSetup />

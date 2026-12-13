@@ -268,9 +268,32 @@ if (robots.includes('Disallow: /\n') || robots.includes('Disallow: /\r\n')) {
   throw new Error('robots.txt must not block the public site root.');
 }
 
+const { locations, routePairs } = await import('../src/data/site.ts');
+
+// Switching languages at a section must work in both directions, including localized IDs.
+const sections = new Map();
+for (const path of Object.keys(routePairs)) {
+  const html = pages.get(path.slice(1) + 'index.html');
+  const main = html?.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+  if (!main) throw new Error('Missing main content at ' + path);
+  const targets = new Map();
+  for (const [tag, id] of main.matchAll(/<[^>]*\sid="([^"]+)"[^>]*>/g)) {
+    targets.set(id, tag.match(/\sdata-alternate-id="([^"]+)"/)?.[1] ?? id);
+  }
+  sections.set(path, targets);
+}
+for (const [path, other] of Object.entries(routePairs)) {
+  for (const [id, target] of sections.get(path)) {
+    if (sections.get(other)?.get(target) !== id) {
+      throw new Error(
+        'Mismatched language anchors: ' + path + '#' + id + ' and ' + other + '#' + target,
+      );
+    }
+  }
+}
+
 // A location's photo in src/data/site.ts must ship all its responsive copies, and its video and
 // poster must exist.
-const { locations } = await import('../src/data/site.ts');
 for (const location of locations) {
   const { src: video, poster } = location.entranceVideo;
   for (const url of [video, poster]) {

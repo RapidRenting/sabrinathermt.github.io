@@ -375,6 +375,7 @@ html:not(.js) .menu {
   font-weight: 500;
 }
 .header-contact .header-strip-book,
+.language-short,
 #navigation .nav-lang {
   display: none;
 }
@@ -635,7 +636,14 @@ footer .notice {
 }
 @media (max-width: 37.49em) {
   .language-switch {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+  .language-switch span:first-child {
     display: none;
+  }
+  .language-short {
+    display: inline;
   }
   #navigation .nav-lang {
     display: grid;
@@ -678,7 +686,7 @@ footer .notice {
     padding-block: 0.32rem;
   }
   .header-contact .header-email,
-  .mast-actions {
+  .mast-actions .book-top {
     display: none;
   }
   .header-contact .header-strip-book {
@@ -700,10 +708,15 @@ footer .notice {
     container-type: inline-size;
     column-gap: 0;
   }
-  .menu {
-    margin-left: auto;
+  @container (max-width: 16.99rem) {
+    .mast-actions {
+      display: none;
+    }
+    .menu {
+      margin-left: auto;
+    }
   }
-  @container (min-width: 19rem) {
+  @container (min-width: 20.75rem) {
     .menu span {
       display: inline;
     }
