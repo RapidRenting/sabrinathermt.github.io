@@ -109,7 +109,6 @@ function build() {
   style.textContent = css;
   document.head.append(style);
   dialog = document.createElement('dialog');
-  dialog.className = 'pv';
   const button = (name: string, label: string, d: string, extra = '') =>
     `<button class="pv-btn${extra}" data-pv="${name}" type="button" aria-label="${label}"${extra && ' autofocus'}>${icon(d)}</button>`;
   dialog.innerHTML = [
@@ -188,8 +187,9 @@ function build() {
   stage.addEventListener('pointermove', onPointerMove);
   stage.addEventListener('pointerup', onPointerUp);
   stage.addEventListener('pointercancel', onPointerUp);
-  stage.addEventListener('click', () => {
-    if (closeOnClick) dialog.close();
+  dialog.addEventListener('click', (event) => {
+    // The gutters beside the landscape map are outside the stage.
+    if (event.target === dialog || closeOnClick) dialog.close();
     closeOnClick = false;
   });
 }
@@ -210,7 +210,7 @@ function show(i: number) {
   view.width = box.width;
   view.height = box.height;
   // Never larger than the file, never larger than the room around the controls.
-  view.style.width = `min(${box.width}px, var(--pv-w), calc(var(--pv-h) * ${box.width / box.height}))`;
+  view.style.width = `min(${box.width}px, calc(var(--pv-h) * ${box.width / box.height}))`;
   view.style.aspectRatio = `${box.width} / ${box.height}`;
   // The photo already on the page shows at once (unless its shape differs, as a round crop of a
   // whole photo would stretch); a better copy replaces it when decoded, never a worse one. A
@@ -317,11 +317,9 @@ function setTransform(s: number, x: number, y: number, animate: boolean) {
 function centre() {
   const rect = stage.getBoundingClientRect();
   const pad = getComputedStyle(stage);
-  const left = rect.left + parseFloat(pad.paddingLeft);
   const top = rect.top + parseFloat(pad.paddingTop);
-  const right = rect.right - parseFloat(pad.paddingRight);
   const bottom = rect.bottom - parseFloat(pad.paddingBottom);
-  return [(left + right) / 2, (top + bottom) / 2];
+  return [(rect.left + rect.right) / 2, (top + bottom) / 2];
 }
 
 // Zoom to scale s keeping the screen point (px, py) over the same spot of the photo.
@@ -428,7 +426,9 @@ export function open(list: HTMLImageElement[], img: HTMLImageElement, returnTo: 
   if (!dialog) build();
   photos = list;
   opener = returnTo;
-  dialog.setAttribute('aria-label', returnTo.hasAttribute('data-viewer-map') ? t.map : t.dialog);
+  const map = returnTo.hasAttribute('data-viewer-map');
+  dialog.className = map ? 'pv pv-map' : 'pv';
+  dialog.setAttribute('aria-label', map ? t.map : t.dialog);
   show(Math.max(0, list.indexOf(img)));
   if (!dialog.open) dialog.showModal();
 }
