@@ -63,7 +63,7 @@
       },
       "fr": {
         "question": "Puis-je choisir les zones traitées ou faire modifier la pression?",
-        "answer": "Oui. Vous gardez le contrôle de votre traitement. Dites-moi sur quelles zones vous aimeriez que je me concentre ou que j’évite, et n’hésitez pas à me demander en tout temps d’ajuster la pression. Vous pouvez aussi me demander de modifier ou d’arrêter le traitement à tout moment."
+        "answer": "Oui. Vous gardez le contrôle de votre traitement. Dites-moi sur quelles zones vous aimeriez que je me concentre et quelles zones vous préférez que j’évite, et n’hésitez pas à me demander en tout temps d’ajuster la pression. Vous pouvez aussi me demander de modifier ou d’arrêter le traitement à tout moment."
       }
     },
     {
@@ -125,11 +125,11 @@
       "id": "booking",
       "en": {
         "question": "How do I book or change an appointment?",
-        "answer": "Use my secure Jane booking site to book or manage a 45-, 60- or 90-minute appointment. Visit the Services and pricing page for appointment fees. Current policies and live availability are maintained in Jane."
+        "answer": "Use my secure Jane booking site to book or cancel a 45-, 60- or 90-minute appointment. To reschedule, email massage@sabrinathermt.com. Please give at least 48 hours’ notice to cancel or reschedule. Visit the Services and pricing page for appointment fees. Current policies and live availability are maintained in Jane."
       },
       "fr": {
         "question": "Comment puis-je prendre ou modifier un rendez-vous?",
-        "answer": "Utilisez mon site de réservation sécurisé Jane pour prendre ou gérer un rendez-vous de 45, 60 ou 90 minutes. Consultez la page Services et tarifs pour connaître les tarifs des rendez-vous. Les politiques à jour et les disponibilités en temps réel sont tenues à jour dans Jane."
+        "answer": "Utilisez mon site de réservation sécurisé Jane pour prendre ou annuler un rendez-vous de 45, 60 ou 90 minutes. Pour reporter un rendez-vous, écrivez-moi à massage@sabrinathermt.com. Veuillez me prévenir au moins 48 heures à l’avance pour toute annulation ou tout report. Consultez la page Services et tarifs pour connaître les tarifs des rendez-vous. Les politiques à jour et les disponibilités en temps réel sont tenues à jour dans Jane."
       }
     },
     {
@@ -184,7 +184,7 @@
       },
       "fr": {
         "question": "Comment puis-je communiquer avec vous?",
-        "answer": "Le courriel est le meilleur moyen de me joindre, notamment pour les questions de réservation, les reports et les demandes de rendez-vous : massage@sabrinathermt.com. Prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, envoyez-moi un texto ou appelez-moi au 613-801-6160. N’incluez aucun renseignement personnel sur la santé dans un courriel, un texto ou un message vocal. Utilisez Jane pour prendre, annuler ou gérer les rendez-vous réguliers et transmettre vos antécédents de santé."
+        "answer": "Le courriel est le meilleur moyen de me joindre, notamment pour les questions de réservation, les reports et les demandes de rendez-vous : massage@sabrinathermt.com. Prévoyez un délai de réponse de 1 à 2 jours ouvrables. Si vous êtes en retard pour un rendez-vous, envoyez-moi un texto ou appelez-moi au 613-801-6160. N’incluez aucun renseignement personnel sur la santé dans un courriel, un texto ou un message vocal. Utilisez Jane pour prendre, annuler ou gérer vos rendez-vous et transmettre vos antécédents de santé."
       }
     }
   ]

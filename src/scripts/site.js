@@ -16,6 +16,11 @@ document.addEventListener('keydown', (event) => {
 });
 document.addEventListener('click', (event) => {
   if (!menu.contains(event.target) && !navigation.contains(event.target)) setMenu(false);
+  // Revisiting a closed answer at the current URL does not fire hashchange.
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+    return;
+  const link = event.target.closest('a[href]');
+  if (link?.hash && link.href === location.href) openAnswer();
 });
 // Keep the tab sequence in reading order when the panel becomes an inline nav.
 function arrangeHeader() {
@@ -34,8 +39,16 @@ function openAnswer() {
     answer.scrollIntoView();
   }
 }
-window.addEventListener('hashchange', openAnswer);
-openAnswer();
+function syncSection() {
+  const section = document.getElementById(location.hash.slice(1));
+  const target = section?.closest('main') ? section.dataset.alternateId || section.id : '';
+  for (const link of document.querySelectorAll('a[hreflang]')) {
+    link.hash = target;
+  }
+  openAnswer();
+}
+window.addEventListener('hashchange', syncSection);
+syncSection();
 // Firefox can settle short of the answer while images and fonts load; aim again once they have.
 if (document.readyState !== 'complete') window.addEventListener('load', openAnswer, { once: true });
 
