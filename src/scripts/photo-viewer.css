@@ -1,9 +1,10 @@
 /* The photo viewer. Loaded with its script on first use, never at first paint. */
 .pv {
   /* The room the photo may fill; JavaScript sizes it within this and never past the file. */
-  --pv-w: calc(100vw - 2rem);
+  --pv-vh: 100vh;
+  --pv-right: max(0.75rem, env(safe-area-inset-right));
   --pv-b: 5.5rem;
-  --pv-h: calc(100vh - 4rem - var(--pv-b));
+  --pv-h: calc(var(--pv-vh) - 4rem - var(--pv-b));
   /* Button size: grows with the text, but never past about an eighth of a narrow screen or of a
      short one (44px at the least), so a phone with large text, upright or on its side, keeps the
      controls clear of the photo. */
@@ -27,7 +28,7 @@
 /* Custom properties are not checked when parsed, so the dynamic viewport unit goes behind a test. */
 @supports (height: 100dvh) {
   .pv {
-    --pv-h: calc(100dvh - 4rem - var(--pv-b));
+    --pv-vh: 100dvh;
   }
 }
 
@@ -39,15 +40,15 @@
   position: absolute;
   inset: 0;
   display: grid;
+  grid-template-columns: 100%;
   place-items: center;
   padding: 4rem 1rem var(--pv-b);
 }
 
 .pv-img {
-  max-width: none;
+  max-width: 100%;
   height: auto;
   border-radius: var(--r-soft);
-  transform-origin: 50% 50%;
   user-select: none;
   -webkit-user-select: none;
   -webkit-user-drag: none;
@@ -101,7 +102,7 @@
 .pv-close {
   position: absolute;
   top: max(0.75rem, env(safe-area-inset-top));
-  right: max(0.75rem, env(safe-area-inset-right));
+  right: var(--pv-right);
 }
 
 /* Centred; with very large text on a narrow screen it wraps onto two rows rather than run off the
@@ -177,11 +178,10 @@
   }
 }
 
-/* Landscape phones: the photo uses the height; the bar sits over its lower edge. */
+/* Landscape phones: use the full height for the photo or route drawing. */
 @media (max-height: 30em) and (orientation: landscape) {
   .pv {
-    --pv-w: calc(100vw - 8rem);
-    --pv-h: calc(100vh - 1rem);
+    --pv-h: calc(var(--pv-vh) - 1rem);
   }
 
   .pv-stage {
@@ -189,14 +189,19 @@
   }
 
   .pv-bar {
-    bottom: 0.5rem;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
-}
 
-@media (max-height: 30em) and (orientation: landscape) {
-  @supports (height: 100dvh) {
-    .pv {
-      --pv-h: calc(100dvh - 1rem);
-    }
+  /* Keep the street labels clear, even when panning. The stage sets the pan limits. */
+  .pv-map .pv-stage {
+    inset-inline: calc(var(--pv-right) + var(--pv-s) + 12px);
+    padding-inline: 0;
+    overflow: hidden;
+  }
+
+  .pv-map .pv-bar {
+    left: auto;
+    right: calc(var(--pv-right) - 6px);
+    flex-direction: column;
   }
 }
