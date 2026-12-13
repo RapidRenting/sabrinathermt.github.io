@@ -4,7 +4,7 @@ Professional bilingual static website for Sabrina McMorran, Registered Massage T
 
 ## Local development
 
-Requires Node.js 22.18 or newer.
+Requires Node.js 22.23.4 or newer.
 
 ```sh
 npm ci
@@ -19,6 +19,10 @@ npm test
 npm run build
 npm run worker:dry-run
 ```
+
+The `svgo` and `css-select` overrides keep the CSS selector parser at a patched version.
+Remove them once both packages resolve to `css-what` 8.1.0 or newer on their own.
+Check with `npm ls css-what` and `npm audit` after updating the lockfile.
 
 After the production domain is connected, run the end-to-end launch verification with:
 
